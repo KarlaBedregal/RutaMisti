@@ -3,6 +3,7 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
+import { recalcularRating } from "@/lib/rating";
 
 const schema = z.object({
   negocioId: z.string(),
@@ -70,10 +71,12 @@ export async function moderarResena(
   const parsed = moderarResenaSchema.safeParse(data);
   if (!parsed.success) return { error: "Datos inválidos" };
 
-  await prisma.resena.update({
+  const resena = await prisma.resena.update({
     where: { id: parsed.data.resenaId },
     data: { estado: parsed.data.estado },
+    select: { negocioId: true },
   });
+  await recalcularRating(resena.negocioId);
 
   return { success: true };
 }

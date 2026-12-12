@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { LayoutDashboard, Store, Star, FileText } from "lucide-react";
+import { LayoutDashboard, Store, Star, FileText, KeyRound } from "lucide-react";
 import { signOut } from "@/lib/auth";
 
 export default async function AdminLayout({
@@ -25,6 +25,7 @@ export default async function AdminLayout({
     { href: `/${locale}/admin/negocios`, label: "Negocios", icon: Store },
     { href: `/${locale}/admin/resenas`, label: "Reseñas", icon: Star },
     { href: `/${locale}/admin/reclamos`, label: "Reclamos", icon: FileText },
+    { href: `/${locale}/cuenta`, label: "Mi cuenta", icon: KeyRound },
   ];
 
   return (

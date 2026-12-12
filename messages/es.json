@@ -10,7 +10,8 @@
     "planificar": "Planifica tu ruta",
     "pasaporte": "Pasaporte",
     "asistente": "Asistente",
-    "miPasaporte": "Mi pasaporte"
+    "miPasaporte": "Mi pasaporte",
+    "miCuenta": "Mi cuenta"
   },
   "home": {
     "heroTitle": "Descubre Arequipa como nunca antes.",
@@ -134,7 +135,7 @@
     "recuperarTitle": "Recupera tu contraseña",
     "recuperarDesc": "Ingresa tu correo y te enviaremos un enlace para restablecer tu contraseña.",
     "recuperarBtn": "Enviar enlace",
-    "recuperarExito": "¡Listo! Si el correo existe, recibirás un enlace en unos minutos.",
+    "recuperarExito": "La recuperación automática por correo todavía no está disponible. Para restablecer tu contraseña, escríbenos desde el Libro de reclamaciones indicando tu correo, y el equipo de RutaMisti te ayudará. Si recuerdas tu contraseña, puedes cambiarla en \"Mi cuenta\".",
     "volverIngresar": "Volver a ingresar",
     "errorCredenciales": "Correo o contraseña incorrectos",
     "errorEmailUsado": "Este correo ya está registrado",

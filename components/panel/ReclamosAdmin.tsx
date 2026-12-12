@@ -1,5 +1,9 @@
 "use client";
 
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { responderReclamo } from "@/actions/reclamos/responder";
+
 type Reclamo = {
   id: string;
   codigo: string;
@@ -20,6 +24,59 @@ const ESTADO_COLOR: Record<string, string> = {
   resuelto: "#10b981",
   cerrado: "#6b7280",
 };
+
+/** Responder y cambiar el estado de un reclamo. */
+function ResponderReclamo({ r }: { r: Reclamo }) {
+  const router = useRouter();
+  const [respuesta, setRespuesta] = useState(r.respuesta ?? "");
+  const [error, setError] = useState("");
+  const [isPending, startTransition] = useTransition();
+
+  function guardar(estado: string) {
+    setError("");
+    startTransition(async () => {
+      const res = await responderReclamo({ reclamoId: r.id, estado, respuesta: respuesta || undefined });
+      if ("error" in res) setError(res.error);
+      else router.refresh();
+    });
+  }
+
+  const asunto = encodeURIComponent(`Respuesta a tu ${r.tipo} ${r.codigo} - RutaMisti`);
+  const cuerpo = encodeURIComponent(`Hola ${r.nombre},\n\n${respuesta}\n\nAtentamente,\nEquipo RutaMisti`);
+
+  return (
+    <div className="mt-3 space-y-2 border-t border-gray-100 pt-3">
+      <label className="text-xs text-gray-400" htmlFor={`resp-${r.id}`}>Respuesta al consumidor</label>
+      <textarea
+        id={`resp-${r.id}`}
+        value={respuesta}
+        onChange={(e) => setRespuesta(e.target.value)}
+        rows={3}
+        className="w-full rounded-xl border border-gray-200 p-3 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]"
+        placeholder="Escribe la respuesta…"
+      />
+      {error && <p className="text-xs font-semibold text-red-600">{error}</p>}
+      <div className="flex flex-wrap gap-2">
+        {r.estado === "pendiente" && (
+          <button type="button" disabled={isPending} onClick={() => guardar("en_proceso")} className="text-xs px-3 py-2 rounded-lg font-medium text-white bg-blue-600">
+            Marcar en proceso
+          </button>
+        )}
+        <button type="button" disabled={isPending} onClick={() => guardar("resuelto")} className="text-xs px-3 py-2 rounded-lg font-medium text-white bg-green-600">
+          Guardar y marcar resuelto
+        </button>
+        <button type="button" disabled={isPending} onClick={() => guardar("cerrado")} className="text-xs px-3 py-2 rounded-lg font-medium text-white bg-gray-600">
+          Cerrar
+        </button>
+        {respuesta && (
+          <a href={`mailto:${r.email}?subject=${asunto}&body=${cuerpo}`} className="text-xs px-3 py-2 rounded-lg font-medium border border-gray-300 text-gray-700">
+            ✉️ Enviar por correo
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function ReclamosAdmin({ reclamos }: { reclamos: Reclamo[] }) {
   if (reclamos.length === 0) {
@@ -67,12 +124,7 @@ export default function ReclamosAdmin({ reclamos }: { reclamos: Reclamo[] }) {
                 <p className="text-sm text-gray-700">{r.pedido}</p>
               </div>
             )}
-            {r.respuesta && (
-              <div className="mt-2 pl-3 border-l-2 border-blue-200">
-                <p className="text-xs text-gray-400">Respuesta</p>
-                <p className="text-sm text-gray-700">{r.respuesta}</p>
-              </div>
-            )}
+            <ResponderReclamo r={r} />
           </div>
         </div>
       ))}

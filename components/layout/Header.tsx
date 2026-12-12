@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
-import { useSession } from "next-auth/react";
-import { MenuIcon } from "lucide-react";
+import { useSession, signOut } from "next-auth/react";
+import { MenuIcon, UserRound, LogOut } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import Logo from "@/components/layout/Logo";
 
@@ -57,13 +57,23 @@ export default function Header() {
           ))}
 
           {session ? (
-            <Link
-              href={panelHref}
-              className="text-sm font-semibold px-5 py-2.5 rounded-full text-white"
-              style={{ backgroundColor: "var(--primary)" }}
-            >
-              {panelLabel}
-            </Link>
+            <>
+              <Link
+                href={panelHref}
+                className="text-sm font-semibold px-5 py-2.5 rounded-full text-white"
+                style={{ backgroundColor: "var(--primary)" }}
+              >
+                {panelLabel}
+              </Link>
+              <Link
+                href={`/${locale}/cuenta`}
+                className="size-10 rounded-full border border-gray-200 flex items-center justify-center hover:border-[var(--primary)]"
+                aria-label={t("miCuenta")}
+                title={t("miCuenta")}
+              >
+                <UserRound className="size-5" style={{ color: "var(--primary)" }} />
+              </Link>
+            </>
           ) : (
             <>
               <Link
@@ -124,14 +134,31 @@ export default function Header() {
               ))}
               <div className="flex flex-col gap-3 mt-6">
                 {session ? (
-                  <Link
-                    href={panelHref}
-                    onClick={() => setOpen(false)}
-                    className="text-center text-base font-semibold py-3.5 rounded-2xl text-white"
-                    style={{ backgroundColor: "var(--primary)" }}
-                  >
-                    {panelLabel}
-                  </Link>
+                  <>
+                    <Link
+                      href={panelHref}
+                      onClick={() => setOpen(false)}
+                      className="text-center text-base font-semibold py-3.5 rounded-2xl text-white"
+                      style={{ backgroundColor: "var(--primary)" }}
+                    >
+                      {panelLabel}
+                    </Link>
+                    <Link
+                      href={`/${locale}/cuenta`}
+                      onClick={() => setOpen(false)}
+                      className="text-center text-base font-semibold py-3.5 rounded-2xl border-2"
+                      style={{ borderColor: "var(--primary)", color: "var(--primary)" }}
+                    >
+                      {t("miCuenta")}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => signOut({ redirectTo: `/${locale}` })}
+                      className="inline-flex items-center justify-center gap-2 text-base font-semibold py-3 text-gray-500"
+                    >
+                      <LogOut className="size-4" /> {t("cerrarSesion")}
+                    </button>
+                  </>
                 ) : (
                   <>
                     <Link

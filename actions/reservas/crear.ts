@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
+import { auth } from "@/lib/auth";
 import { z } from "zod";
 import { randomBytes } from "crypto";
 
@@ -45,6 +46,19 @@ export async function crearReserva(
 
   if (!negocio) return { error: "Negocio no encontrado" };
 
+  // El servicio elegido tiene que ser de este negocio
+  if (campos.servicioId) {
+    const srv = await prisma.servicio.findFirst({
+      where: { id: campos.servicioId, negocioId: negocio.id, activo: true },
+      select: { id: true },
+    });
+    if (!srv) return { error: "Servicio no válido para este negocio" };
+  }
+
+  // Si el turista inició sesión, la reserva queda ligada a su cuenta (Mis reservas, recomendaciones)
+  const session = await auth();
+  const turistaId = session?.user?.rol === "turista" ? session.user.id : null;
+
   // Generar código único (reintentar si colisiona)
   let codigo = "";
   for (let i = 0; i < 5; i++) {
@@ -71,6 +85,7 @@ export async function crearReserva(
       comentario: campos.comentario || null,
       estado: "pendiente",
       canalOrigen: "web",
+      turistaId,
     },
   });
 

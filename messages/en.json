@@ -10,7 +10,8 @@
     "planificar": "Plan your route",
     "pasaporte": "Passport",
     "asistente": "Assistant",
-    "miPasaporte": "My passport"
+    "miPasaporte": "My passport",
+    "miCuenta": "My account"
   },
   "home": {
     "heroTitle": "Discover Arequipa like never before.",
@@ -134,7 +135,7 @@
     "recuperarTitle": "Reset your password",
     "recuperarDesc": "Enter your email and we'll send you a link to reset your password.",
     "recuperarBtn": "Send reset link",
-    "recuperarExito": "Done! If the email exists, you'll receive a link shortly.",
+    "recuperarExito": "Automatic password recovery by email is not available yet. To reset your password, contact us through the Complaint Book with your email and the RutaMisti team will help you. If you remember your password, you can change it in \"My account\".",
     "volverIngresar": "Back to sign in",
     "errorCredenciales": "Incorrect email or password",
     "errorEmailUsado": "This email is already registered",

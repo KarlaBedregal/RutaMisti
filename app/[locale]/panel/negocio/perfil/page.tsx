@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import PerfilForm from "@/components/panel/PerfilForm";
+import ServiciosHorarioForm from "@/components/panel/ServiciosHorarioForm";
 
 export const metadata: Metadata = { title: "Mi perfil · Panel RutaMisti" };
 
@@ -24,6 +25,11 @@ export default async function PerfilPanelPage({
     where: { ownerId: session.user.id },
     include: {
       categoria: { select: { nombreEs: true } },
+      servicios: {
+        where: { activo: true },
+        orderBy: { createdAt: "asc" },
+        select: { id: true, nombreEs: true, precio: true, duracionMin: true },
+      },
     },
   });
   if (!negocio) redirect(`/${locale}/panel/registrar-negocio`);
@@ -37,6 +43,14 @@ export default async function PerfilPanelPage({
         Editar perfil
       </h1>
       <PerfilForm negocio={negocio} locale={locale} />
+
+      <h2
+        className="text-xl font-bold mt-10 mb-4"
+        style={{ fontFamily: "var(--font-heading)", color: "var(--primary-dark)" }}
+      >
+        Horario y servicios
+      </h2>
+      <ServiciosHorarioForm negocioId={negocio.id} horario={negocio.horario} servicios={negocio.servicios} />
     </div>
   );
 }

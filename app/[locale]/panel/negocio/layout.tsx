@@ -3,7 +3,7 @@ import { auth, signOut } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { LayoutDashboard, Calendar, Star, User, LogOut, Images } from "lucide-react";
+import { LayoutDashboard, Calendar, Star, User, LogOut, Images, KeyRound } from "lucide-react";
 
 export default async function PanelNegocioLayout({
   children,
@@ -31,6 +31,7 @@ export default async function PanelNegocioLayout({
     { href: `/${locale}/panel/negocio/resenas`, label: "Reseñas", icon: Star },
     { href: `/${locale}/panel/negocio/fotos`, label: "Fotos", icon: Images },
     { href: `/${locale}/panel/negocio/perfil`, label: "Mi perfil", icon: User },
+    { href: `/${locale}/cuenta`, label: "Mi cuenta", icon: KeyRound },
   ];
 
   return (

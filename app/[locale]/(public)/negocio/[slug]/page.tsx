@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
+import { auth } from "@/lib/auth";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import GaleriaFotos from "@/components/negocio/GaleriaFotos";
@@ -60,7 +61,7 @@ export default async function PerfilNegocioPage({
   const t = await getTranslations("negocio");
 
   const negocio = await prisma.negocio.findUnique({
-    where: { slug, estado: "aprobado" },
+    where: { slug },
     include: {
       categoria: true,
       fotos: { orderBy: [{ esPortada: "desc" }, { orden: "asc" }] },
@@ -74,6 +75,15 @@ export default async function PerfilNegocioPage({
   });
 
   if (!negocio) notFound();
+
+  // Negocios no aprobados: solo los ve el admin o su dueño (vista previa); el público recibe 404
+  let vistaPrevia = false;
+  if (negocio.estado !== "aprobado") {
+    const session = await auth();
+    const puedeVer = session?.user?.rol === "admin" || session?.user?.id === negocio.ownerId;
+    if (!puedeVer) notFound();
+    vistaPrevia = true;
+  }
 
   const descripcion = locale === "en" && negocio.descripcionEn
     ? negocio.descripcionEn
@@ -98,6 +108,11 @@ export default async function PerfilNegocioPage({
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="max-w-3xl mx-auto px-4 py-8 flex-1">
+        {vistaPrevia && (
+          <div className="mb-5 rounded-2xl border-2 px-4 py-3 text-sm" style={{ borderColor: "#f59e0b", backgroundColor: "#fffbeb", color: "#92400e" }}>
+            <strong>Vista previa — estado: {negocio.estado}.</strong> Este perfil todavía no es público; solo lo ven el administrador y el dueño del negocio.
+          </div>
+        )}
         {/* Galería */}
         <GaleriaFotos fotos={negocio.fotos} nombre={negocio.nombre} />
 
@@ -143,13 +158,15 @@ export default async function PerfilNegocioPage({
 
         {/* Botones de acción */}
         <div className="mt-5 flex flex-col sm:flex-row gap-3">
-          <Link
-            href={`/${locale}/reservar/${slug}`}
-            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl text-white font-semibold text-sm min-h-[48px]"
-            style={{ backgroundColor: "var(--primary)" }}
-          >
-            📅 {t("reservar")}
-          </Link>
+          {!vistaPrevia && (
+            <Link
+              href={`/${locale}/reservar/${slug}`}
+              className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl text-white font-semibold text-sm min-h-[48px]"
+              style={{ backgroundColor: "var(--primary)" }}
+            >
+              📅 {t("reservar")}
+            </Link>
+          )}
           {negocio.whatsapp && (
             <a
               href={`https://wa.me/${negocio.whatsapp.replace(/\D/g, "")}?text=${whatsappMsg}`}

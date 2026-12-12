@@ -7,6 +7,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import FormularioResena from "@/components/reserva/FormularioResena";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
@@ -70,6 +71,7 @@ export default async function EstadoReservaPage({
         },
       },
       servicio: { select: { nombreEs: true, nombreEn: true } },
+      resena: { select: { puntaje: true } },
     },
   });
 
@@ -211,6 +213,19 @@ export default async function EstadoReservaPage({
             </Link>
           </div>
         </div>
+
+        {/* Reseña verificada (solo después de la visita) */}
+        {reserva.estado === "completada" && (
+          <div className="mt-5">
+            {reserva.resena ? (
+              <p className="rounded-2xl p-4 text-sm text-center font-semibold" style={{ backgroundColor: "var(--accent-soft)", color: "var(--primary-dark)" }}>
+                {locale === "en" ? "Thanks! You rated this visit" : "¡Gracias! Calificaste esta visita con"} {"★".repeat(reserva.resena.puntaje)}
+              </p>
+            ) : (
+              <FormularioResena codigo={codigo} negocioNombre={reserva.negocio.nombre} locale={locale} />
+            )}
+          </div>
+        )}
 
         <p className="text-center text-xs text-gray-400 mt-4">
           {locale === "en"

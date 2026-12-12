@@ -32,10 +32,10 @@ export default function RecuperarPage() {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
-  const onSubmit = async (_data: FormData) => {
+  // Todavía no hay envío de correos (falta conectar un servicio como Resend).
+  // Para no mentirle al usuario, se le indica cómo pedir ayuda en lugar de fingir que se envió un correo.
+  const onSubmit = async () => {
     setLoading(true);
-    // Fase 3 avanzada: implementar envío real con Resend
-    await new Promise((r) => setTimeout(r, 800));
     setSent(true);
     setLoading(false);
   };
@@ -49,8 +49,15 @@ export default function RecuperarPage() {
       <CardContent>
         {sent ? (
           <div className="flex flex-col items-center gap-4 py-2 text-center">
-            <div className="text-4xl">📬</div>
+            <div className="text-4xl">🔑</div>
             <p className="text-sm text-muted-foreground">{t("recuperarExito")}</p>
+            <Link
+              href={`/${locale}/reclamos`}
+              className="text-sm font-semibold px-4 py-2 rounded-xl text-white"
+              style={{ backgroundColor: "var(--primary)" }}
+            >
+              {locale === "en" ? "Contact the team" : "Escribir al equipo"}
+            </Link>
             <Link
               href={`/${locale}/ingresar`}
               className="text-sm font-medium hover:underline"

@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 const intlMiddleware = createMiddleware(routing);
 
-const protectedPaths = ["/panel", "/admin"];
+const protectedPaths = ["/panel", "/admin", "/cuenta"];
 
 export default async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
