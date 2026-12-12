@@ -122,9 +122,16 @@ export default async function PanelDashboardPage({
           <p className="font-semibold" style={{ color: "var(--primary-dark)" }}>✅ ¡Tu negocio fue registrado! Ahora está en revisión.</p>
           <p className="text-sm text-gray-700 mt-1">
             El equipo de RutaMisti lo revisará y, cuando lo apruebe, aparecerá en Explorar, en el planificador y tendrás tu QR del pasaporte.
-            Mientras tanto puedes completar o corregir tus datos en{" "}
-            <Link href={`/${locale}/panel/negocio/perfil`} className="font-semibold underline" style={{ color: "var(--primary)" }}>Mi perfil</Link>.
+            Mientras tanto, <strong>sube fotos de tu negocio</strong> y revisa tus datos.
           </p>
+          <div className="flex flex-wrap gap-2 mt-3">
+            <Link href={`/${locale}/panel/negocio/fotos`} className="px-4 py-2.5 rounded-xl text-sm font-semibold text-white" style={{ backgroundColor: "var(--primary)" }}>
+              Subir fotos
+            </Link>
+            <Link href={`/${locale}/panel/negocio/perfil`} className="px-4 py-2.5 rounded-xl text-sm font-semibold border-2 bg-white" style={{ borderColor: "var(--primary)", color: "var(--primary)" }}>
+              Revisar mis datos
+            </Link>
+          </div>
         </div>
       )}
 
