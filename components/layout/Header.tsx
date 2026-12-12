@@ -1,9 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
+import { MenuIcon } from "lucide-react";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import Logo from "@/components/layout/Logo";
 
 export default function Header() {
   const t = useTranslations("nav");
@@ -11,47 +15,45 @@ export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const { data: session } = useSession();
+  const [open, setOpen] = useState(false);
 
   const otherLocale = locale === "es" ? "en" : "es";
   const switchPath = pathname.replace(`/${locale}`, `/${otherLocale}`);
 
   const rol = (session?.user as { rol?: string })?.rol;
-  const panelHref = rol === "admin"
-    ? `/${locale}/admin`
-    : `/${locale}/panel/negocio`;
+  const panelHref = rol === "admin" ? `/${locale}/admin` : `/${locale}/panel/negocio`;
+
+  const links = [
+    { href: `/${locale}/explorar`, label: t("explorar") },
+    { href: `/${locale}/rutas`, label: t("rutas") },
+  ];
+
+  const isActive = (href: string) => pathname.startsWith(href);
 
   return (
-    <header className="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <Link href={`/${locale}`} className="flex items-center gap-2">
-          <span
-            className="text-xl font-bold"
-            style={{ color: "var(--primary)", fontFamily: "var(--font-heading)" }}
-          >
-            Ruta<span style={{ color: "var(--accent)" }}>Misti</span>
-          </span>
+    <header className="bg-white/95 backdrop-blur border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+        <Link href={`/${locale}`} aria-label="RutaMisti — inicio">
+          <Logo />
         </Link>
 
-        {/* Nav desktop */}
+        {/* Nav escritorio */}
         <nav className="hidden md:flex items-center gap-6">
-          <Link
-            href={`/${locale}/explorar`}
-            className="text-sm font-medium text-gray-600 hover:text-primary transition-colors"
-          >
-            {t("explorar")}
-          </Link>
-          <Link
-            href={`/${locale}/rutas`}
-            className="text-sm font-medium text-gray-600 hover:text-primary transition-colors"
-          >
-            {t("rutas")}
-          </Link>
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="text-[15px] font-semibold transition-colors"
+              style={{ color: isActive(l.href) ? "var(--primary)" : "#4b4550" }}
+            >
+              {l.label}
+            </Link>
+          ))}
 
           {session ? (
             <Link
               href={panelHref}
-              className="text-sm font-medium px-4 py-2 rounded-full text-white"
+              className="text-sm font-semibold px-5 py-2.5 rounded-full text-white"
               style={{ backgroundColor: "var(--primary)" }}
             >
               {t("miPanel")}
@@ -60,30 +62,94 @@ export default function Header() {
             <>
               <Link
                 href={`/${locale}/registra-tu-negocio`}
-                className="text-sm font-medium px-4 py-2 rounded-full border"
+                className="text-sm font-semibold px-5 py-2.5 rounded-full border-2"
                 style={{ borderColor: "var(--primary)", color: "var(--primary)" }}
               >
                 {t("registraNegocio")}
               </Link>
               <Link
                 href={`/${locale}/ingresar`}
-                className="text-sm font-medium px-4 py-2 rounded-full text-white"
+                className="text-sm font-semibold px-5 py-2.5 rounded-full text-white"
                 style={{ backgroundColor: "var(--primary)" }}
               >
                 {t("ingresar")}
               </Link>
             </>
           )}
+
+          <button
+            onClick={() => router.push(switchPath)}
+            className="text-xs font-bold uppercase px-2.5 py-1.5 rounded-lg border border-gray-200 text-gray-500 hover:border-[var(--primary)] transition-colors"
+            aria-label={`Cambiar a ${otherLocale}`}
+          >
+            {otherLocale}
+          </button>
         </nav>
 
-        {/* Selector de idioma */}
-        <button
-          onClick={() => router.push(switchPath)}
-          className="text-xs font-semibold uppercase px-2 py-1 rounded border border-gray-200 text-gray-500 hover:border-primary transition-colors ml-4"
-          aria-label={`Cambiar a ${otherLocale}`}
-        >
-          {otherLocale}
-        </button>
+        {/* Menú celular */}
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            onClick={() => router.push(switchPath)}
+            className="text-xs font-bold uppercase h-11 px-3 rounded-xl border border-gray-200 text-gray-500"
+            aria-label={`Cambiar a ${otherLocale}`}
+          >
+            {otherLocale}
+          </button>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger
+              className="h-11 w-11 inline-flex items-center justify-center rounded-xl border border-gray-200"
+              aria-label={t("menu")}
+            >
+              <MenuIcon className="size-5" style={{ color: "var(--primary)" }} />
+            </SheetTrigger>
+            <SheetContent side="right" className="p-6 pt-14 gap-2">
+              <SheetTitle className="sr-only">{t("menu")}</SheetTitle>
+              <Logo className="mb-4" />
+              {links.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="text-lg font-semibold py-3 border-b border-gray-100"
+                  style={{ color: isActive(l.href) ? "var(--primary)" : "var(--text)" }}
+                >
+                  {l.label}
+                </Link>
+              ))}
+              <div className="flex flex-col gap-3 mt-6">
+                {session ? (
+                  <Link
+                    href={panelHref}
+                    onClick={() => setOpen(false)}
+                    className="text-center text-base font-semibold py-3.5 rounded-2xl text-white"
+                    style={{ backgroundColor: "var(--primary)" }}
+                  >
+                    {t("miPanel")}
+                  </Link>
+                ) : (
+                  <>
+                    <Link
+                      href={`/${locale}/ingresar`}
+                      onClick={() => setOpen(false)}
+                      className="text-center text-base font-semibold py-3.5 rounded-2xl text-white"
+                      style={{ backgroundColor: "var(--primary)" }}
+                    >
+                      {t("ingresar")}
+                    </Link>
+                    <Link
+                      href={`/${locale}/registra-tu-negocio`}
+                      onClick={() => setOpen(false)}
+                      className="text-center text-base font-semibold py-3.5 rounded-2xl border-2"
+                      style={{ borderColor: "var(--primary)", color: "var(--primary)" }}
+                    >
+                      {t("registraNegocio")}
+                    </Link>
+                  </>
+                )}
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );

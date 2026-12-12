@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Logo from "@/components/layout/Logo";
 
 export default async function AuthLayout({
   children,
@@ -19,15 +20,11 @@ export default async function AuthLayout({
       className="min-h-screen flex flex-col items-center justify-center px-4 py-12"
       style={{
         background:
-          "linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--accent) 100%)",
+          "linear-gradient(160deg, var(--primary-dark) 0%, var(--primary) 70%, var(--accent) 100%)",
       }}
     >
-      <Link
-        href={`/${locale}`}
-        className="mb-8 text-2xl font-bold text-white"
-        style={{ fontFamily: "var(--font-heading)" }}
-      >
-        Ruta<span style={{ color: "var(--yellow)" }}>Misti</span>
+      <Link href={`/${locale}`} className="mb-8" aria-label="RutaMisti — inicio">
+        <Logo variant="white" />
       </Link>
       <div className="w-full max-w-sm">{children}</div>
     </div>

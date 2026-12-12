@@ -5,13 +5,14 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* RutaMisti brand colors */
-  --primary: oklch(0.46 0.09 215);       /* #16708e */
-  --primary-dark: oklch(0.36 0.08 215);  /* #0f5670 */
-  --accent: oklch(0.69 0.1 210);         /* #3db5d0 */
-  --yellow: #f8c81c;
-  --bg-light: #e1f2f7;
-  --text: #1d2b36;
+  /* RutaMisti brand colors — guinda del logo nuevo */
+  --primary: #8f1030;        /* guinda principal (logo) */
+  --primary-dark: #5e0a20;   /* guinda oscuro: footer, títulos */
+  --accent: #c2456a;         /* rosa guinda: badges, degradados */
+  --accent-soft: #fce8ec;    /* rosado suave: fondos de tarjetas, chips */
+  --yellow: #f4b400;         /* solo para estrellas de calificación */
+  --bg-light: #fbf4ef;       /* crema */
+  --text: #1e1a22;
   --whatsapp: #25d366;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -24,11 +25,11 @@
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: #c2456a;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -49,6 +50,7 @@
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --color-yellow: var(--yellow);
   --color-bg-light: var(--bg-light);
   --color-text: var(--text);

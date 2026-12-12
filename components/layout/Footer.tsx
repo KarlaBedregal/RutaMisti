@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useTranslations, useLocale } from "next-intl";
+import Logo from "@/components/layout/Logo";
 
 export default function Footer() {
   const t = useTranslations("footer");
@@ -15,12 +16,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Marca */}
         <div>
-          <span
-            className="text-xl font-bold"
-            style={{ fontFamily: "var(--font-heading)" }}
-          >
-            Ruta<span style={{ color: "var(--accent)" }}>Misti</span>
-          </span>
+          <Logo variant="white" />
           <p className="mt-2 text-sm text-gray-300">{t("descripcion")}</p>
         </div>
 
@@ -41,13 +37,8 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href={`/${locale}/libro-de-reclamaciones`} className="hover:text-white transition-colors">
+              <Link href={`/${locale}/reclamos`} className="hover:text-white transition-colors">
                 {t("reclamos")}
-              </Link>
-            </li>
-            <li>
-              <Link href={`/${locale}/nosotros`} className="hover:text-white transition-colors">
-                {t("nosotros")}
               </Link>
             </li>
           </ul>

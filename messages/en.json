@@ -5,20 +5,55 @@
     "registraNegocio": "List your business",
     "ingresar": "Sign in",
     "miPanel": "My dashboard",
-    "cerrarSesion": "Sign out"
+    "cerrarSesion": "Sign out",
+    "menu": "Menu"
   },
   "home": {
-    "heroTitle": "Discover the authentic Arequipa",
-    "heroSubtitle": "Local restaurants, artisans, guides and unique experiences in one place",
+    "heroTitle": "Discover Arequipa like never before.",
+    "heroSubtitle": "Food, culture, crafts and authentic experiences in one place.",
     "heroPlaceholder": "What do you want to experience in Arequipa?",
-    "heroCta": "Explore now",
+    "heroCta": "Explore",
     "categoriasTitle": "What are you looking for?",
     "rutasTitle": "Themed routes",
     "rutasSubtitle": "Curated tours by local experts",
     "destacadosTitle": "Top rated",
     "negocioCtaTitle": "Do you have a tourism business?",
     "negocioCtaSubtitle": "Register for free and reach more tourists",
-    "negocioCtaBtn": "Register my business for free"
+    "negocioCtaBtn": "Register my business for free",
+    "heroImgAlt": "Arequipa Cathedral with the Misti volcano in the background",
+    "buscar": "Search",
+    "crearRuta": "Plan my route",
+    "experienciasTitle": "Featured experiences",
+    "experienciasSubtitle": "Live Arequipa with the people who truly know it",
+    "verTodas": "See all",
+    "exp": {
+      "rocoto": {
+        "titulo": "Learn to cook rocoto relleno",
+        "tipo": "Food",
+        "duracion": "2 hours"
+      },
+      "sillar": {
+        "titulo": "Become a sillar stone carver",
+        "tipo": "Craft",
+        "duracion": "1.5 hours"
+      },
+      "tejido": {
+        "titulo": "Discover Andean weaving",
+        "tipo": "Cultural",
+        "duracion": "2 hours"
+      },
+      "paisajes": {
+        "titulo": "Explore Arequipa's landscapes",
+        "tipo": "Sightseeing",
+        "duracion": "Half day"
+      }
+    },
+    "cat": {
+      "picanterias": "Picanterías",
+      "artesania": "Crafts",
+      "talleres": "Workshops",
+      "guias": "Local guides"
+    }
   },
   "footer": {
     "descripcion": "We connect tourists with the best local businesses in Arequipa.",
@@ -134,5 +169,32 @@
     "pagAnt": "Previous",
     "de": "of",
     "resultados": "results"
+  },
+  "registraNegocio": {
+    "titulo": "List your business on RutaMisti",
+    "subtitulo": "Help more travelers find your picantería, workshop or tour. It's free.",
+    "beneficios": {
+      "vitrina": {
+        "titulo": "Your digital storefront",
+        "texto": "Photos, hours, prices and map location, ready to share."
+      },
+      "reservas": {
+        "titulo": "Get bookings",
+        "texto": "Travelers book from their phone and you confirm from your dashboard."
+      },
+      "idiomas": {
+        "titulo": "In Spanish and English",
+        "texto": "Your page is shown in both languages to reach international visitors."
+      },
+      "verificado": {
+        "titulo": "Verified business",
+        "texto": "We review every business so travelers can trust you."
+      }
+    },
+    "pasosTitulo": "How do I start?",
+    "paso1": "Create your free account.",
+    "paso2": "Fill in your business details: photos, hours, prices and location.",
+    "paso3": "The RutaMisti team reviews your business and publishes it.",
+    "cta": "Create my account"
   }
 }

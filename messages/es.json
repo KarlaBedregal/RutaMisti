@@ -5,20 +5,55 @@
     "registraNegocio": "Registra tu negocio",
     "ingresar": "Ingresar",
     "miPanel": "Mi panel",
-    "cerrarSesion": "Cerrar sesión"
+    "cerrarSesion": "Cerrar sesión",
+    "menu": "Menú"
   },
   "home": {
-    "heroTitle": "Descubre la Arequipa auténtica",
-    "heroSubtitle": "Picanterías, artesanos, guías locales y experiencias únicas en un solo lugar",
+    "heroTitle": "Descubre Arequipa como nunca antes.",
+    "heroSubtitle": "Gastronomía, cultura, artesanía y experiencias auténticas en un solo lugar.",
     "heroPlaceholder": "¿Qué quieres vivir en Arequipa?",
-    "heroCta": "Explorar ahora",
+    "heroCta": "Explorar",
     "categoriasTitle": "¿Qué buscas?",
     "rutasTitle": "Rutas temáticas",
     "rutasSubtitle": "Recorridos armados por expertos locales",
     "destacadosTitle": "Mejor valorados",
     "negocioCtaTitle": "¿Tienes un negocio turístico?",
     "negocioCtaSubtitle": "Regístrate gratis y llega a más turistas",
-    "negocioCtaBtn": "Registrar mi negocio gratis"
+    "negocioCtaBtn": "Registrar mi negocio gratis",
+    "heroImgAlt": "Catedral de Arequipa con el volcán Misti de fondo",
+    "buscar": "Buscar",
+    "crearRuta": "Crear mi ruta",
+    "experienciasTitle": "Experiencias destacadas",
+    "experienciasSubtitle": "Vive Arequipa con quienes la conocen de verdad",
+    "verTodas": "Ver todas",
+    "exp": {
+      "rocoto": {
+        "titulo": "Aprende a preparar rocoto relleno",
+        "tipo": "Gastronómica",
+        "duracion": "2 horas"
+      },
+      "sillar": {
+        "titulo": "Conviértete en tallador de sillar",
+        "tipo": "Artesanal",
+        "duracion": "1.5 horas"
+      },
+      "tejido": {
+        "titulo": "Descubre el arte del tejido andino",
+        "tipo": "Cultural",
+        "duracion": "2 horas"
+      },
+      "paisajes": {
+        "titulo": "Explora los paisajes de Arequipa",
+        "tipo": "Turística",
+        "duracion": "Medio día"
+      }
+    },
+    "cat": {
+      "picanterias": "Picanterías",
+      "artesania": "Artesanía",
+      "talleres": "Talleres",
+      "guias": "Guías locales"
+    }
   },
   "footer": {
     "descripcion": "Conectamos a los turistas con los mejores negocios locales de Arequipa.",
@@ -134,5 +169,32 @@
     "pagAnt": "Anterior",
     "de": "de",
     "resultados": "resultados"
+  },
+  "registraNegocio": {
+    "titulo": "Registra tu negocio en RutaMisti",
+    "subtitulo": "Haz que más turistas encuentren tu picantería, taller o tour. Es gratis.",
+    "beneficios": {
+      "vitrina": {
+        "titulo": "Tu vitrina digital",
+        "texto": "Fotos, horarios, precios y ubicación en el mapa, listos para compartir."
+      },
+      "reservas": {
+        "titulo": "Recibe reservas",
+        "texto": "Los turistas reservan desde el celular y tú confirmas desde tu panel."
+      },
+      "idiomas": {
+        "titulo": "En español e inglés",
+        "texto": "Tu ficha se muestra en los dos idiomas para llegar a turistas extranjeros."
+      },
+      "verificado": {
+        "titulo": "Negocio verificado",
+        "texto": "Revisamos cada negocio para que los turistas confíen en ti."
+      }
+    },
+    "pasosTitulo": "¿Cómo empiezo?",
+    "paso1": "Crea tu cuenta gratis.",
+    "paso2": "Completa los datos de tu negocio: fotos, horario, precios y ubicación.",
+    "paso3": "El equipo de RutaMisti revisa tu negocio y lo publica.",
+    "cta": "Crear mi cuenta"
   }
 }

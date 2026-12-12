@@ -88,7 +88,7 @@ export default async function ExplorarPage({
           <h1 className="text-3xl font-bold mb-2" style={{ fontFamily: "var(--font-heading)" }}>
             {t("titulo")}
           </h1>
-          <p className="text-blue-100 text-sm">{t("subtitulo")}</p>
+          <p className="text-white/80 text-sm">{t("subtitulo")}</p>
         </div>
 
         <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col gap-5">
