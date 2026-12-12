@@ -34,7 +34,7 @@ export default async function PanelNegocioLayout({
   ];
 
   return (
-    <div className="min-h-screen flex" style={{ backgroundColor: "var(--bg-light)" }}>
+    <div className="min-h-screen flex flex-col md:flex-row" style={{ backgroundColor: "var(--bg-light)" }}>
       {/* Sidebar */}
       <aside
         className="hidden md:flex flex-col w-56 min-h-screen shadow-sm"
@@ -83,17 +83,36 @@ export default async function PanelNegocioLayout({
         </div>
       </aside>
 
-      {/* Mobile nav */}
-      <div className="md:hidden w-full">
-        <div
-          className="flex items-center gap-3 px-4 py-3 overflow-x-auto"
-          style={{ backgroundColor: "var(--primary-dark)" }}
-        >
+      {/* Mobile nav (barra arriba; en pantallas chicas el contenido va debajo, no al costado) */}
+      <div className="md:hidden w-full sticky top-0 z-40" style={{ backgroundColor: "var(--primary-dark)" }}>
+        <div className="flex items-center justify-between gap-3 px-4 pt-3">
+          <div className="min-w-0">
+            <Link href={`/${locale}`} className="text-white font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+              RutaMisti
+            </Link>
+            <p className="text-white/60 text-xs truncate">
+              {negocio.nombre}
+              {negocio.estado === "pendiente" && " · En revisión"}
+            </p>
+          </div>
+          <form
+            action={async () => {
+              "use server";
+              await signOut({ redirectTo: `/${locale}` });
+            }}
+          >
+            <button type="submit" className="flex items-center gap-1.5 text-white/80 text-xs px-3 py-2 rounded-lg border border-white/20">
+              <LogOut size={14} />
+              Salir
+            </button>
+          </form>
+        </div>
+        <div className="flex items-center gap-2 px-3 py-2 overflow-x-auto">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-lg text-white/80 hover:text-white text-xs font-medium whitespace-nowrap"
+              className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-white/85 hover:text-white hover:bg-white/10 text-sm font-medium whitespace-nowrap"
             >
               <item.icon size={14} />
               {item.label}
@@ -103,7 +122,7 @@ export default async function PanelNegocioLayout({
       </div>
 
       {/* Main */}
-      <main className="flex-1 overflow-auto">
+      <main className="flex-1 min-w-0 overflow-auto">
         {children}
       </main>
     </div>

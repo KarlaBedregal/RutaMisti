@@ -28,7 +28,7 @@ export default async function AdminLayout({
   ];
 
   return (
-    <div className="min-h-screen flex" style={{ backgroundColor: "#f8fafc" }}>
+    <div className="min-h-screen flex flex-col md:flex-row" style={{ backgroundColor: "#f8fafc" }}>
       <aside className="hidden md:flex flex-col w-56 min-h-screen shadow-sm bg-gray-900">
         <div className="p-5 border-b border-white/10">
           <Link href={`/${locale}`} className="text-white font-bold text-lg" style={{ fontFamily: "var(--font-heading)" }}>
@@ -80,7 +80,7 @@ export default async function AdminLayout({
         </div>
       </div>
 
-      <main className="flex-1 overflow-auto">
+      <main className="flex-1 min-w-0 overflow-auto">
         {children}
       </main>
     </div>
