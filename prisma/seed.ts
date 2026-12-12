@@ -545,6 +545,22 @@ async function main() {
 
   console.log("✅ QR codes: 2 de ejemplo creados");
 
+  // ─── PASAPORTE DIGITAL (demo) ───────────────────────────────────────────────
+  // Ana (turista1@test.com) ya tiene 3 sellos → nivel "Explorador" desbloqueado
+  for (const n of aprobados.slice(0, 3)) {
+    await prisma.sello.upsert({
+      where:  { userId_negocioId: { userId: tur1.id, negocioId: n.id } },
+      update: {},
+      create: { userId: tur1.id, negocioId: n.id },
+    });
+  }
+  await prisma.recompensa.upsert({
+    where:  { userId_nivel: { userId: tur1.id, nivel: "explorador" } },
+    update: {},
+    create: { userId: tur1.id, nivel: "explorador", codigo: "RM-EXP-DEMO1" },
+  });
+  console.log("✅ Pasaporte: 3 sellos y 1 recompensa de ejemplo para turista1@test.com");
+
   // ─── RESUMEN ─────────────────────────────────────────────────────────────────
   console.log("\n🎉 Seed completado exitosamente:");
   console.log(`   👥 Usuarios:    6 (1 admin, 3 negocios, 2 turistas)`);
@@ -554,6 +570,7 @@ async function main() {
   console.log(`   📅 Reservas:   10 (distintos estados)`);
   console.log(`   ⭐ Reseñas:     2 (verificadas)`);
   console.log(`   📱 QR codes:    2 de ejemplo`);
+  console.log(`   🛂 Pasaporte:   3 sellos (turista1@test.com)`);
 }
 
 main()

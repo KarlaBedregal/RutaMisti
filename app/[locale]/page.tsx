@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 import Image from "next/image";
-import { SearchIcon, ChefHat, Hammer, Compass, UtensilsCrossed, ArrowRight, Clock } from "lucide-react";
+import { SearchIcon, ChefHat, Hammer, Compass, UtensilsCrossed, ArrowRight, Clock, Sparkles, Stamp } from "lucide-react";
+import RecomendacionesParaTi from "@/components/home/RecomendacionesParaTi";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
@@ -169,6 +171,39 @@ export default async function HomePage({
                 </Link>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ───────── Para ti (solo turistas con historial) ───────── */}
+        <Suspense fallback={null}>
+          <RecomendacionesParaTi locale={locale} />
+        </Suspense>
+
+        {/* ───────── Asistente + Pasaporte ───────── */}
+        <section className="px-4 pt-12">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              { href: `/${locale}/asistente`, Icon: Sparkles, titulo: t("asistenteTitulo"), texto: t("asistenteTexto"), cta: t("asistenteCta") },
+              { href: `/${locale}/pasaporte`, Icon: Stamp, titulo: t("pasaporteTitulo"), texto: t("pasaporteTexto"), cta: t("pasaporteCta") },
+            ].map(({ href, Icon, titulo, texto, cta }) => (
+              <Link
+                key={href}
+                href={href}
+                className="group flex gap-4 rounded-3xl p-6 border-2 border-transparent hover:border-[var(--primary)] transition-colors"
+                style={{ backgroundColor: "var(--accent-soft)" }}
+              >
+                <span className="size-14 shrink-0 rounded-2xl flex items-center justify-center text-white" style={{ backgroundColor: "var(--primary)" }}>
+                  <Icon className="size-7" />
+                </span>
+                <span>
+                  <span className="block text-lg font-bold" style={{ color: "var(--primary-dark)", fontFamily: "var(--font-heading)" }}>{titulo}</span>
+                  <span className="block text-sm text-gray-600 mt-1">{texto}</span>
+                  <span className="inline-flex items-center gap-1 mt-3 text-sm font-semibold" style={{ color: "var(--primary)" }}>
+                    {cta} <ArrowRight className="size-4 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
 

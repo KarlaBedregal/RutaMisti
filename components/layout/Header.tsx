@@ -21,13 +21,18 @@ export default function Header() {
   const switchPath = pathname.replace(`/${locale}`, `/${otherLocale}`);
 
   const rol = (session?.user as { rol?: string })?.rol;
-  const panelHref = rol === "admin" ? `/${locale}/admin` : `/${locale}/panel/negocio`;
+  const panelHref =
+    rol === "admin" ? `/${locale}/admin` : rol === "negocio" ? `/${locale}/panel/negocio` : `/${locale}/pasaporte`;
+  const panelLabel = rol === "admin" || rol === "negocio" ? t("miPanel") : t("miPasaporte");
 
   const links = [
     { href: `/${locale}/explorar`, label: t("explorar") },
     { href: `/${locale}/planificar`, label: t("planificar") },
+    { href: `/${locale}/pasaporte`, label: t("pasaporte") },
     { href: `/${locale}/rutas`, label: t("rutas") },
   ];
+  // En el menú del celular también va el asistente
+  const linksMovil = [...links.slice(0, 2), { href: `/${locale}/asistente`, label: t("asistente") }, ...links.slice(2)];
 
   const isActive = (href: string) => pathname.startsWith(href);
 
@@ -57,7 +62,7 @@ export default function Header() {
               className="text-sm font-semibold px-5 py-2.5 rounded-full text-white"
               style={{ backgroundColor: "var(--primary)" }}
             >
-              {t("miPanel")}
+              {panelLabel}
             </Link>
           ) : (
             <>
@@ -106,7 +111,7 @@ export default function Header() {
             <SheetContent side="right" className="p-6 pt-14 gap-2">
               <SheetTitle className="sr-only">{t("menu")}</SheetTitle>
               <Logo className="mb-4" />
-              {links.map((l) => (
+              {linksMovil.map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
@@ -125,7 +130,7 @@ export default function Header() {
                     className="text-center text-base font-semibold py-3.5 rounded-2xl text-white"
                     style={{ backgroundColor: "var(--primary)" }}
                   >
-                    {t("miPanel")}
+                    {panelLabel}
                   </Link>
                 ) : (
                   <>

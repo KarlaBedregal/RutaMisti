@@ -7,7 +7,10 @@
     "miPanel": "Mi panel",
     "cerrarSesion": "Cerrar sesión",
     "menu": "Menú",
-    "planificar": "Planifica tu ruta"
+    "planificar": "Planifica tu ruta",
+    "pasaporte": "Pasaporte",
+    "asistente": "Asistente",
+    "miPasaporte": "Mi pasaporte"
   },
   "home": {
     "heroTitle": "Descubre Arequipa como nunca antes.",
@@ -54,7 +57,17 @@
       "artesania": "Artesanía",
       "talleres": "Talleres",
       "guias": "Guías locales"
-    }
+    },
+    "paraTi": "Para ti",
+    "paraTiNombre": "Para ti, {nombre}",
+    "paraTiSubtitulo": "Según lo que ya reservaste y visitaste",
+    "verPasaporte": "Ver mi pasaporte",
+    "asistenteTitulo": "¿No sabes por dónde empezar?",
+    "asistenteTexto": "Cuéntale al asistente cuánto tiempo tienes, tu presupuesto y qué te gusta. Te arma la ruta.",
+    "asistenteCta": "Hablar con el asistente",
+    "pasaporteTitulo": "Pasaporte RutaMisti",
+    "pasaporteTexto": "Escanea el QR en cada negocio, junta sellos y desbloquea descuentos.",
+    "pasaporteCta": "Ver cómo funciona"
   },
   "footer": {
     "descripcion": "Conectamos a los turistas con los mejores negocios locales de Arequipa.",
@@ -284,6 +297,77 @@
     "compartirTexto": "Mira mi ruta por Arequipa en RutaMisti:",
     "cambiarRespuestas": "Cambiar respuestas",
     "sinResultados": "No encontramos experiencias con esas opciones",
-    "sinResultadosDesc": "Prueba con otro presupuesto o con más intereses."
+    "sinResultadosDesc": "Prueba con otro presupuesto o con más intereses.",
+    "prefieresEscribir": "¿Prefieres escribirlo con tus palabras?",
+    "hablaAsistente": "Habla con el asistente"
+  },
+  "pasaporte": {
+    "titulo": "Pasaporte RutaMisti",
+    "subtitulo": "Junta sellos en los negocios que visitas y desbloquea recompensas.",
+    "qrMeta": "Gana tu sello · RutaMisti",
+    "estasEn": "Estás en",
+    "ganaSello": "Gana tu sello",
+    "ganaSelloDesc": "Guarda este lugar en tu pasaporte RutaMisti y suma para tus recompensas.",
+    "sellar": "Sellar mi pasaporte",
+    "sellando": "Sellando…",
+    "selloNuevo": "¡Sello conseguido!",
+    "selloRepetido": "Ya tenías este sello",
+    "llevas": "{n, plural, one {Llevas # sello} other {Llevas # sellos}} en tu pasaporte.",
+    "desbloqueaste": "¡Desbloqueaste el nivel {nivel}!",
+    "verPasaporte": "Ver mi pasaporte",
+    "verNegocio": "Ver el negocio",
+    "ingresaParaSellar": "Ingresa para guardar tu sello",
+    "crearCuenta": "Crear cuenta gratis",
+    "ingresaParaVer": "Ingresa para ver tu pasaporte",
+    "errores": {
+      "sin_sesion": "Inicia sesión para guardar el sello.",
+      "qr_invalido": "Este código QR no es válido.",
+      "solo_turistas": "El pasaporte es solo para cuentas de turista."
+    },
+    "tusSellos": "Tus sellos",
+    "faltan": "{n, plural, one {Te falta # sello} other {Te faltan # sellos}} para el nivel {nivel}",
+    "todosNiveles": "¡Completaste todos los niveles!",
+    "recompensas": "Recompensas",
+    "misSellos": "Mis sellos",
+    "nSellos": "{n} sellos",
+    "usada": "Ya usada",
+    "comoFunciona": "¿Cómo funciona?",
+    "paso1": "Busca el QR de RutaMisti en picanterías, talleres y tours.",
+    "paso2": "Escanéalo con tu celular y sella tu pasaporte.",
+    "paso3": "Junta sellos y canjea tus recompensas al reservar.",
+    "niveles": {
+      "explorador": {
+        "nombre": "Explorador",
+        "premio": "10% de descuento en tu próxima reserva por RutaMisti."
+      },
+      "arequipeno": {
+        "nombre": "Arequipeño de corazón",
+        "premio": "15% de descuento en talleres y experiencias."
+      },
+      "leyenda": {
+        "nombre": "Leyenda del Misti",
+        "premio": "Un taller gratis a elegir (cocina, sillar o tejido)."
+      }
+    }
+  },
+  "asistente": {
+    "titulo": "Asistente turístico",
+    "subtitulo": "Escríbele como a un amigo arequipeño y te arma la ruta.",
+    "saludo": "¡Hola! Soy el asistente de RutaMisti 👋\nCuéntame cuánto tiempo estarás en Arequipa, cuánto quieres gastar por persona y qué te gusta (comida, cultura, naturaleza…).",
+    "noEntendi": "Mmm, no te entendí bien. Puedes escribir algo como “2 días, 150 soles, me gusta la comida” o tocar una opción.",
+    "entendi": "Entendido: {resumen}.",
+    "listo": "¡Listo! Ya tengo todo para armar tu ruta.",
+    "pregunta": {
+      "duracion": "¿Cuánto tiempo estarás en Arequipa?",
+      "presupuesto": "¿Cuánto quieres gastar por persona, más o menos?",
+      "intereses": "¿Qué te gustaría conocer?"
+    },
+    "verRuta": "Ver mi ruta",
+    "reiniciar": "Empezar de nuevo",
+    "enviar": "Enviar",
+    "placeholder": "Escribe aquí…",
+    "ejemplo1": "Tengo 1 día y 150 soles, me encanta la comida",
+    "ejemplo2": "Un fin de semana, quiero ver el Colca y artesanía",
+    "ejemplo3": "Medio día barato, un poco de todo"
   }
 }

@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PlanificadorWizard from "@/components/planificador/PlanificadorWizard";
@@ -38,6 +39,12 @@ export default async function PlanificarPage({
         </section>
         <section className="px-4 py-10">
           <PlanificadorWizard locale={locale} />
+          <p className="text-center text-sm text-gray-600 mt-8">
+            {t("prefieresEscribir")}{" "}
+            <Link href={`/${locale}/asistente`} className="font-semibold underline" style={{ color: "var(--primary)" }}>
+              {t("hablaAsistente")}
+            </Link>
+          </p>
         </section>
       </main>
       <Footer />

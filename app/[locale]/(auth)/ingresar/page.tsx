@@ -51,7 +51,11 @@ export default function IngresarPage() {
       if (result?.error) {
         setServerError(t("errorCredenciales"));
       } else {
-        router.push(`/${locale}`);
+        // Si venía de escanear un QR (u otra página interna), vuelve ahí
+        const volver = new URLSearchParams(window.location.search).get("volver");
+        const destino =
+          volver && volver.startsWith(`/${locale}/`) && !volver.startsWith("//") ? volver : `/${locale}`;
+        router.push(destino);
         router.refresh();
       }
     } catch {

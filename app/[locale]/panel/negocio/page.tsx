@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { randomBytes } from "crypto";
 
 export const metadata: Metadata = { title: "Panel · RutaMisti" };
 
@@ -66,6 +67,27 @@ export default async function PanelDashboardPage({
       estado: true,
     },
   });
+
+  // QR del pasaporte: cada negocio aprobado tiene uno (se crea la primera vez que entra al panel)
+  let qrPasaporte: { slugCorto: string; escaneos: number } | null = null;
+  let sellosEntregados = 0;
+  if (negocio.estado === "aprobado") {
+    qrPasaporte =
+      (await prisma.qrCode.findFirst({
+        where: { negocioId: negocio.id, tipo: "negocio", etiqueta: "Pasaporte" },
+        select: { slugCorto: true, escaneos: true },
+      })) ??
+      (await prisma.qrCode.create({
+        data: {
+          tipo: "negocio",
+          negocioId: negocio.id,
+          etiqueta: "Pasaporte",
+          slugCorto: `${negocio.slug.slice(0, 24)}-${randomBytes(3).toString("hex")}`,
+        },
+        select: { slugCorto: true, escaneos: true },
+      }));
+    sellosEntregados = await prisma.sello.count({ where: { negocioId: negocio.id } });
+  }
 
   const ESTADO_COLOR: Record<string, string> = {
     pendiente: "#f59e0b",
@@ -130,6 +152,36 @@ export default async function PanelDashboardPage({
           >
             Ver reseñas
           </Link>
+        </div>
+      )}
+
+      {/* QR del pasaporte digital */}
+      {qrPasaporte && (
+        <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 mb-6 flex flex-col sm:flex-row gap-5 items-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/api/qr/${qrPasaporte.slugCorto}?locale=${locale}`}
+            alt="Código QR del pasaporte RutaMisti"
+            className="size-40 rounded-xl border border-gray-100"
+          />
+          <div className="flex-1 text-center sm:text-left">
+            <h2 className="font-semibold" style={{ color: "var(--primary-dark)" }}>Tu QR del Pasaporte RutaMisti</h2>
+            <p className="text-sm text-gray-500 mt-1">
+              Imprímelo y ponlo en tu local. Los turistas lo escanean para ganar un sello y juntar recompensas.
+            </p>
+            <div className="flex justify-center sm:justify-start gap-6 mt-3 text-sm">
+              <span><strong className="text-lg" style={{ color: "var(--primary)" }}>{qrPasaporte.escaneos}</strong> escaneos</span>
+              <span><strong className="text-lg" style={{ color: "var(--primary)" }}>{sellosEntregados}</strong> sellos entregados</span>
+            </div>
+            <a
+              href={`/api/qr/${qrPasaporte.slugCorto}?locale=${locale}`}
+              download={`rutamisti-qr-${negocio.slug}.png`}
+              className="inline-block mt-4 px-5 py-2.5 rounded-xl text-sm font-semibold text-white"
+              style={{ backgroundColor: "var(--primary)" }}
+            >
+              Descargar QR para imprimir
+            </a>
+          </div>
         </div>
       )}
 

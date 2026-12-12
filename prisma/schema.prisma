@@ -22,8 +22,10 @@ model User {
 
   accounts Account[]
   sessions Session[]
-  negocios Negocio[]
-  reservas Reserva[]
+  negocios     Negocio[]
+  reservas     Reserva[]
+  sellos       Sello[]
+  recompensas  Recompensa[]
 }
 
 // Auth.js models
@@ -113,6 +115,7 @@ model Negocio {
   rutaParadas RutaParada[]
   qrCodes    QrCode[]
   eventos    Evento[]
+  sellos     Sello[]
 }
 
 model FotoNegocio {
@@ -255,4 +258,33 @@ model Reclamo {
   fechaRespuesta  DateTime?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
+}
+
+// ─── Pasaporte digital RutaMisti (Fase 3) ───────────────────────────────────
+// Un turista gana un sello por negocio al escanear su QR (máximo 1 por negocio).
+model Sello {
+  id        String   @id @default(cuid())
+  userId    String
+  negocioId String
+  qrCodeId  String?
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  negocio Negocio @relation(fields: [negocioId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, negocioId])
+}
+
+// Recompensa desbloqueada al juntar sellos (niveles en lib/pasaporte.ts).
+model Recompensa {
+  id        String    @id @default(cuid())
+  userId    String
+  nivel     String    // explorador | arequipeno | leyenda
+  codigo    String    @unique
+  usadaEn   DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, nivel])
 }

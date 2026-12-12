@@ -7,7 +7,10 @@
     "miPanel": "My dashboard",
     "cerrarSesion": "Sign out",
     "menu": "Menu",
-    "planificar": "Plan your route"
+    "planificar": "Plan your route",
+    "pasaporte": "Passport",
+    "asistente": "Assistant",
+    "miPasaporte": "My passport"
   },
   "home": {
     "heroTitle": "Discover Arequipa like never before.",
@@ -54,7 +57,17 @@
       "artesania": "Crafts",
       "talleres": "Workshops",
       "guias": "Local guides"
-    }
+    },
+    "paraTi": "For you",
+    "paraTiNombre": "For you, {nombre}",
+    "paraTiSubtitulo": "Based on what you already booked and visited",
+    "verPasaporte": "See my passport",
+    "asistenteTitulo": "Not sure where to start?",
+    "asistenteTexto": "Tell the assistant how much time you have, your budget and what you like. It builds your route.",
+    "asistenteCta": "Talk to the assistant",
+    "pasaporteTitulo": "RutaMisti Passport",
+    "pasaporteTexto": "Scan the QR at each business, collect stamps and unlock discounts.",
+    "pasaporteCta": "See how it works"
   },
   "footer": {
     "descripcion": "We connect tourists with the best local businesses in Arequipa.",
@@ -284,6 +297,77 @@
     "compartirTexto": "Check out my Arequipa route on RutaMisti:",
     "cambiarRespuestas": "Change answers",
     "sinResultados": "We could not find experiences for those options",
-    "sinResultadosDesc": "Try another budget or more interests."
+    "sinResultadosDesc": "Try another budget or more interests.",
+    "prefieresEscribir": "Would you rather write it in your own words?",
+    "hablaAsistente": "Talk to the assistant"
+  },
+  "pasaporte": {
+    "titulo": "RutaMisti Passport",
+    "subtitulo": "Collect stamps at the places you visit and unlock rewards.",
+    "qrMeta": "Get your stamp · RutaMisti",
+    "estasEn": "You are at",
+    "ganaSello": "Get your stamp",
+    "ganaSelloDesc": "Save this place in your RutaMisti passport and count it toward your rewards.",
+    "sellar": "Stamp my passport",
+    "sellando": "Stamping…",
+    "selloNuevo": "Stamp collected!",
+    "selloRepetido": "You already had this stamp",
+    "llevas": "You have {n, plural, one {# stamp} other {# stamps}} in your passport.",
+    "desbloqueaste": "You unlocked the {nivel} level!",
+    "verPasaporte": "See my passport",
+    "verNegocio": "View the business",
+    "ingresaParaSellar": "Log in to save your stamp",
+    "crearCuenta": "Create a free account",
+    "ingresaParaVer": "Log in to see your passport",
+    "errores": {
+      "sin_sesion": "Log in to save the stamp.",
+      "qr_invalido": "This QR code is not valid.",
+      "solo_turistas": "The passport is only for traveler accounts."
+    },
+    "tusSellos": "Your stamps",
+    "faltan": "{n, plural, one {# more stamp} other {# more stamps}} to reach {nivel}",
+    "todosNiveles": "You completed every level!",
+    "recompensas": "Rewards",
+    "misSellos": "My stamps",
+    "nSellos": "{n} stamps",
+    "usada": "Already used",
+    "comoFunciona": "How does it work?",
+    "paso1": "Look for the RutaMisti QR at picanterías, workshops and tours.",
+    "paso2": "Scan it with your phone and stamp your passport.",
+    "paso3": "Collect stamps and redeem rewards when you book.",
+    "niveles": {
+      "explorador": {
+        "nombre": "Explorer",
+        "premio": "10% off your next RutaMisti booking."
+      },
+      "arequipeno": {
+        "nombre": "Arequipeño at heart",
+        "premio": "15% off workshops and experiences."
+      },
+      "leyenda": {
+        "nombre": "Misti Legend",
+        "premio": "One free workshop of your choice (cooking, sillar or weaving)."
+      }
+    }
+  },
+  "asistente": {
+    "titulo": "Travel assistant",
+    "subtitulo": "Write to it like you would to a local friend and it builds your route.",
+    "saludo": "Hi! I am the RutaMisti assistant 👋\nTell me how long you will be in Arequipa, how much you want to spend per person and what you like (food, culture, nature…).",
+    "noEntendi": "Hmm, I did not quite get that. Try something like “2 days, 150 soles, I love food” or tap an option.",
+    "entendi": "Got it: {resumen}.",
+    "listo": "All set! I have everything to build your route.",
+    "pregunta": {
+      "duracion": "How long will you be in Arequipa?",
+      "presupuesto": "Roughly how much do you want to spend per person?",
+      "intereses": "What would you like to see?"
+    },
+    "verRuta": "See my route",
+    "reiniciar": "Start over",
+    "enviar": "Send",
+    "placeholder": "Type here…",
+    "ejemplo1": "1 day and 150 soles, I love food",
+    "ejemplo2": "A weekend, I want to see Colca and crafts",
+    "ejemplo3": "Cheap half day, a bit of everything"
   }
 }
