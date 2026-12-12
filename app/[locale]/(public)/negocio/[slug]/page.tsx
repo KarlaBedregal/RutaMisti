@@ -1,6 +1,7 @@
 export const instant = false;
 
 import { notFound } from "next/navigation";
+import { BadgeCheck } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -104,14 +105,19 @@ export default async function PerfilNegocioPage({
         <div className="mt-5 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <Badge style={{ backgroundColor: "var(--accent)", color: "white" }}>
-              {negocio.categoria.nombreEs}
+              {locale === "en" ? negocio.categoria.nombreEn : negocio.categoria.nombreEs}
             </Badge>
+            {negocio.verificado && (
+              <Badge className="gap-1" style={{ backgroundColor: "var(--primary)", color: "white" }}>
+                <BadgeCheck className="size-3.5" /> {t("verificado")}
+              </Badge>
+            )}
             {negocio.distrito && (
               <span className="text-sm text-gray-500">📍 {negocio.distrito}</span>
             )}
             <span className="text-sm text-gray-500">{PRECIO_LABEL[negocio.rangoPrecio]}</span>
             {negocio.aceptaYape && (
-              <Badge variant="outline" className="text-xs">Acepta Yape</Badge>
+              <Badge variant="outline" className="text-xs">{t("aceptaYape")}</Badge>
             )}
             <IndicadorAbierto
               horario={negocio.horario}

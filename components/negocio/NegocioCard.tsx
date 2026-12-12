@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Star, MapPin } from "lucide-react";
+import { Star, MapPin, BadgeCheck } from "lucide-react";
 
 type NegocioCardProps = {
   negocio: {
@@ -16,6 +16,7 @@ type NegocioCardProps = {
     ratingPromedio: number;
     totalResenas: number;
     aceptaYape: boolean;
+    verificado?: boolean;
     categoria: { nombreEs: string; nombreEn: string; icono: string };
     fotos: { url: string; esPortada: boolean }[];
   };
@@ -47,6 +48,14 @@ export default function NegocioCard({ negocio, locale }: NegocioCardProps) {
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover"
           />
+          {negocio.verificado && (
+            <span
+              className="absolute top-2 left-2 inline-flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full text-white shadow"
+              style={{ backgroundColor: "var(--primary)" }}
+            >
+              <BadgeCheck size={13} /> {locale === "en" ? "Verified" : "Verificado"}
+            </span>
+          )}
           {negocio.aceptaYape && (
             <span className="absolute top-2 right-2 text-xs font-bold px-2 py-0.5 rounded-full bg-purple-600 text-white">
               Yape
@@ -99,7 +108,7 @@ export default function NegocioCard({ negocio, locale }: NegocioCardProps) {
                 </span>
               </>
             ) : (
-              <span className="text-xs text-gray-400">Sin reseñas</span>
+              <span className="text-xs text-gray-400">{locale === "en" ? "No reviews yet" : "Sin reseñas"}</span>
             )}
           </div>
         </CardContent>

@@ -26,10 +26,13 @@ export async function generateMetadata({
 
 export default async function ReservarPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; slug: string }>;
+  searchParams: Promise<{ servicio?: string }>;
 }) {
   const { locale, slug } = await params;
+  const { servicio: servicioInicial } = await searchParams;
   setRequestLocale(locale);
 
   const negocio = await prisma.negocio.findUnique({
@@ -103,6 +106,7 @@ export default async function ReservarPage({
             whatsapp={negocio.whatsapp}
             servicios={negocio.servicios}
             locale={locale}
+            servicioInicial={servicioInicial}
           />
         </div>
       </main>

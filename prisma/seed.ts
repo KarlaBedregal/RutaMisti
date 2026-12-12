@@ -371,6 +371,16 @@ async function main() {
     negociosCreados.push({ id: negocio.id, nombre: negocio.nombre, categoriaId: negocio.categoriaId });
   }
 
+  // Negocios verificados (insignia ✓ en tarjetas, ficha y planificador)
+  const VERIFICADOS = [
+    "Picantería Doña Flor",
+    "Guías del Misti Tours",
+    "Taller de Tejidos Qori",
+    "Escuela de Cocina Aromas del Sur",
+    "Artesanías Sillar Blanco",
+  ];
+  await prisma.negocio.updateMany({ where: { nombre: { in: VERIFICADOS } }, data: { verificado: true } });
+
   console.log(`✅ Negocios: ${negociosCreados.length} creados (12 aprobados, 2 pendientes)`);
 
   // ─── RUTAS TEMÁTICAS ────────────────────────────────────────────────────────

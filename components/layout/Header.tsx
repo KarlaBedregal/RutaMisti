@@ -25,6 +25,7 @@ export default function Header() {
 
   const links = [
     { href: `/${locale}/explorar`, label: t("explorar") },
+    { href: `/${locale}/planificar`, label: t("planificar") },
     { href: `/${locale}/rutas`, label: t("rutas") },
   ];
 

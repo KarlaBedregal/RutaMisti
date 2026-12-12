@@ -4,14 +4,7 @@ import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback } from "react";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import OpcionChip from "@/components/ui/opcion-chip";
 import { Search, X } from "lucide-react";
 
 type Categoria = { slug: string; nombreEs: string; nombreEn: string; icono: string };
@@ -22,6 +15,18 @@ type Props = {
 };
 
 const DISTRITOS = ["Yanahuara", "Cercado", "Cayma", "San Lázaro", "Sachaca"];
+const PRESUPUESTOS = ["bajo", "medio", "alto"] as const;
+const DURACIONES = ["corta", "media", "larga"] as const;
+
+/** Fila de chips con scroll horizontal en celular. */
+function FilaChips({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="text-xs font-bold uppercase tracking-wide text-gray-500 mb-2">{titulo}</p>
+      <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none]">{children}</div>
+    </div>
+  );
+}
 
 export default function ExplorarFiltros({ categorias, locale }: Props) {
   const t = useTranslations("explorar");
@@ -29,15 +34,15 @@ export default function ExplorarFiltros({ categorias, locale }: Props) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const updateParam = useCallback(
+  const actual = (key: string) => searchParams.get(key);
+
+  /** Activa el valor; si ya estaba activo, lo quita (toggle). */
+  const toggleParam = useCallback(
     (key: string, value: string) => {
       const params = new URLSearchParams(searchParams.toString());
-      if (value && value !== "__all__") {
-        params.set(key, value);
-      } else {
-        params.delete(key);
-      }
-      router.push(`${pathname}?${params.toString()}`);
+      if (params.get(key) === value) params.delete(key);
+      else params.set(key, value);
+      router.push(`${pathname}?${params.toString()}`, { scroll: false });
     },
     [pathname, router, searchParams]
   );
@@ -45,115 +50,101 @@ export default function ExplorarFiltros({ categorias, locale }: Props) {
   const handleBusqueda = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const params = new URLSearchParams(searchParams.toString());
-      if (e.target.value) {
-        params.set("busqueda", e.target.value);
-      } else {
-        params.delete("busqueda");
-      }
-      router.push(`${pathname}?${params.toString()}`);
+      if (e.target.value) params.set("busqueda", e.target.value);
+      else params.delete("busqueda");
+      router.push(`${pathname}?${params.toString()}`, { scroll: false });
     },
     [pathname, router, searchParams]
   );
 
-  const limpiar = () => router.push(pathname);
+  const limpiar = () => {
+    const vista = searchParams.get("vista");
+    router.push(vista ? `${pathname}?vista=${vista}` : pathname, { scroll: false });
+  };
 
-  const hayFiltros =
-    searchParams.has("busqueda") ||
-    searchParams.has("categoria") ||
-    searchParams.has("distrito") ||
-    searchParams.has("precio") ||
-    searchParams.has("yape");
+  const hayFiltros = ["busqueda", "categoria", "distrito", "precio", "presupuesto", "duracion", "yape"].some((k) =>
+    searchParams.has(k)
+  );
 
   return (
-    <div className="flex flex-col gap-3 p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+    <div className="flex flex-col gap-4 p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
       {/* Búsqueda */}
       <div className="relative">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+        <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
         <Input
           placeholder={t("busquedaPlaceholder")}
-          className="pl-9 h-11"
+          className="pl-10 h-12 text-base rounded-xl"
           defaultValue={searchParams.get("busqueda") ?? ""}
           onChange={handleBusqueda}
         />
       </div>
 
-      {/* Filtros en fila */}
-      <div className="flex flex-wrap gap-2">
-        {/* Categoría */}
-        <Select
-          value={searchParams.get("categoria") ?? "__all__"}
-          onValueChange={(v) => updateParam("categoria", v ?? "__all__")}
-        >
-          <SelectTrigger className="h-10 min-w-40 flex-1">
-            <SelectValue placeholder={t("todasCategorias")} />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="__all__">{t("todasCategorias")}</SelectItem>
-            {categorias.map((c) => (
-              <SelectItem key={c.slug} value={c.slug}>
-                {c.icono} {locale === "en" ? c.nombreEn : c.nombreEs}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <FilaChips titulo={t("filtroCategoria")}>
+        {categorias.map((c) => (
+          <OpcionChip
+            key={c.slug}
+            tamano="pequeno"
+            label={`${c.icono} ${locale === "en" ? c.nombreEn : c.nombreEs}`}
+            activo={actual("categoria") === c.slug}
+            onClick={() => toggleParam("categoria", c.slug)}
+          />
+        ))}
+      </FilaChips>
 
-        {/* Distrito */}
-        <Select
-          value={searchParams.get("distrito") ?? "__all__"}
-          onValueChange={(v) => updateParam("distrito", v ?? "__all__")}
-        >
-          <SelectTrigger className="h-10 min-w-36 flex-1">
-            <SelectValue placeholder={t("todosDistritos")} />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="__all__">{t("todosDistritos")}</SelectItem>
-            {DISTRITOS.map((d) => (
-              <SelectItem key={d} value={d}>{d}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <FilaChips titulo={t("filtroPresupuesto")}>
+          {PRESUPUESTOS.map((p) => (
+            <OpcionChip
+              key={p}
+              tamano="pequeno"
+              label={t(`presupuesto.${p}`)}
+              activo={actual("presupuesto") === p}
+              onClick={() => toggleParam("presupuesto", p)}
+            />
+          ))}
+        </FilaChips>
 
-        {/* Precio */}
-        <Select
-          value={searchParams.get("precio") ?? "__all__"}
-          onValueChange={(v) => updateParam("precio", v ?? "__all__")}
-        >
-          <SelectTrigger className="h-10 min-w-36 flex-1">
-            <SelectValue placeholder={t("todosPrecios")} />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="__all__">{t("todosPrecios")}</SelectItem>
-            <SelectItem value="1">{t("precioEconomico")}</SelectItem>
-            <SelectItem value="2">{t("precioModerado")}</SelectItem>
-            <SelectItem value="3">{t("precioPremium")}</SelectItem>
-          </SelectContent>
-        </Select>
-
-        {/* Yape */}
-        <Button
-          variant={searchParams.get("yape") === "1" ? "default" : "outline"}
-          size="sm"
-          className="h-10 gap-1"
-          style={
-            searchParams.get("yape") === "1"
-              ? { backgroundColor: "#7c3aed", color: "white", borderColor: "#7c3aed" }
-              : {}
-          }
-          onClick={() =>
-            updateParam("yape", searchParams.get("yape") === "1" ? "" : "1")
-          }
-        >
-          💜 {t("aceptaYape")}
-        </Button>
-
-        {/* Limpiar */}
-        {hayFiltros && (
-          <Button variant="ghost" size="sm" className="h-10 gap-1 text-gray-500" onClick={limpiar}>
-            <X size={14} />
-            {t("limpiarFiltros")}
-          </Button>
-        )}
+        <FilaChips titulo={t("filtroDuracion")}>
+          {DURACIONES.map((d) => (
+            <OpcionChip
+              key={d}
+              tamano="pequeno"
+              label={t(`duracion.${d}`)}
+              activo={actual("duracion") === d}
+              onClick={() => toggleParam("duracion", d)}
+            />
+          ))}
+        </FilaChips>
       </div>
+
+      <FilaChips titulo={t("filtroDistrito")}>
+        {DISTRITOS.map((d) => (
+          <OpcionChip
+            key={d}
+            tamano="pequeno"
+            label={d}
+            activo={actual("distrito") === d}
+            onClick={() => toggleParam("distrito", d)}
+          />
+        ))}
+        <OpcionChip
+          tamano="pequeno"
+          label={`💜 ${t("aceptaYape")}`}
+          activo={actual("yape") === "1"}
+          onClick={() => toggleParam("yape", "1")}
+        />
+      </FilaChips>
+
+      {hayFiltros && (
+        <button
+          type="button"
+          onClick={limpiar}
+          className="self-start inline-flex items-center gap-1 text-sm font-semibold text-gray-500 hover:text-[var(--primary)]"
+        >
+          <X size={14} />
+          {t("limpiarFiltros")}
+        </button>
+      )}
     </div>
   );
 }

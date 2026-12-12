@@ -28,7 +28,7 @@ type Reserva = {
 
 const ESTADO_COLOR: Record<string, string> = {
   pendiente: "#f59e0b",
-  confirmada: "#16708e",
+  confirmada: "#8f1030",
   rechazada: "#ef4444",
   cancelada: "#6b7280",
   completada: "#10b981",

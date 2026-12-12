@@ -29,6 +29,31 @@ export async function aprobarNegocio(
   return { success: true };
 }
 
+const verificarSchema = z.object({
+  negocioId: z.string(),
+  verificado: z.boolean(),
+});
+
+/** Marca o desmarca un negocio como verificado (insignia ✓). Solo admin. */
+export async function marcarVerificado(
+  data: unknown
+): Promise<{ success: true } | { error: string }> {
+  const session = await auth();
+  if ((session?.user as { rol?: string })?.rol !== "admin") {
+    return { error: "Solo administradores" };
+  }
+
+  const parsed = verificarSchema.safeParse(data);
+  if (!parsed.success) return { error: "Datos inválidos" };
+
+  await prisma.negocio.update({
+    where: { id: parsed.data.negocioId },
+    data: { verificado: parsed.data.verificado },
+  });
+
+  return { success: true };
+}
+
 const moderarResenaSchema = z.object({
   resenaId: z.string(),
   estado: z.enum(["visible", "oculta"]),

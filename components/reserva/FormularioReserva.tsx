@@ -25,6 +25,8 @@ type Props = {
   whatsapp: string | null;
   servicios: Servicio[];
   locale: string;
+  /** Servicio ya elegido (p. ej. desde el planificador o una experiencia destacada). */
+  servicioInicial?: string;
 };
 
 export default function FormularioReserva({
@@ -33,6 +35,7 @@ export default function FormularioReserva({
   whatsapp,
   servicios,
   locale,
+  servicioInicial,
 }: Props) {
   const t = useTranslations("reserva");
   const [isPending, startTransition] = useTransition();
@@ -163,12 +166,15 @@ export default function FormularioReserva({
       {servicios.length > 0 && (
         <div className="space-y-1.5">
           <Label>{t("servicio")}</Label>
-          <Select name="servicioId" defaultValue="__none__">
+          <Select
+            name="servicioId"
+            defaultValue={servicioInicial && servicios.some((s) => s.id === servicioInicial) ? servicioInicial : "__none__"}
+          >
             <SelectTrigger className="h-11">
               <SelectValue placeholder={t("servicio")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="__none__">— Ninguno —</SelectItem>
+              <SelectItem value="__none__">{t("ninguno")}</SelectItem>
               {servicios.map((s) => (
                 <SelectItem key={s.id} value={s.id}>
                   {locale === "en" && s.nombreEn ? s.nombreEn : s.nombreEs}

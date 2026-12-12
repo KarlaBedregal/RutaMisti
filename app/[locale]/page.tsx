@@ -110,7 +110,7 @@ export default async function HomePage({
                 {t("heroCta")}
               </Link>
               <Link
-                href={`/${locale}/rutas`}
+                href={`/${locale}/planificar`}
                 className="text-center py-3.5 rounded-2xl font-semibold text-base bg-white shadow-md transition-opacity hover:opacity-90"
                 style={{ color: "var(--primary)" }}
               >

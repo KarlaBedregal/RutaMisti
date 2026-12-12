@@ -20,6 +20,20 @@ type SearchParams = {
   busqueda?: string;
   vista?: string;
   yape?: string;
+  presupuesto?: string;
+  duracion?: string;
+};
+
+/** Rangos de precio (S/ por persona) y de duración (minutos) para los chips de filtro. */
+const RANGO_PRECIO: Record<string, Prisma.FloatFilter> = {
+  bajo: { lte: 30 },
+  medio: { gt: 30, lte: 80 },
+  alto: { gt: 80 },
+};
+const RANGO_DURACION: Record<string, Prisma.IntNullableFilter> = {
+  corta: { lte: 60 },
+  media: { gt: 60, lte: 120 },
+  larga: { gt: 120 },
 };
 
 export default async function ExplorarPage({
@@ -38,6 +52,15 @@ export default async function ExplorarPage({
   const vista = sp.vista === "mapa" ? "mapa" : "lista";
 
   // Filtros
+  const filtroServicio: Prisma.ServicioWhereInput = {
+    activo: true,
+    ...(sp.presupuesto && RANGO_PRECIO[sp.presupuesto] && { precio: RANGO_PRECIO[sp.presupuesto] }),
+    ...(sp.duracion && RANGO_DURACION[sp.duracion] && { duracionMin: RANGO_DURACION[sp.duracion] }),
+  };
+  const filtraServicios = Boolean(
+    (sp.presupuesto && RANGO_PRECIO[sp.presupuesto]) || (sp.duracion && RANGO_DURACION[sp.duracion])
+  );
+
   const where: Prisma.NegocioWhereInput = {
     estado: "aprobado",
     ...(sp.categoria && {
@@ -46,6 +69,7 @@ export default async function ExplorarPage({
     ...(sp.distrito && { distrito: sp.distrito }),
     ...(sp.precio && { rangoPrecio: parseInt(sp.precio) }),
     ...(sp.yape === "1" && { aceptaYape: true }),
+    ...(filtraServicios && { servicios: { some: filtroServicio } }),
     ...(sp.busqueda && {
       OR: [
         { nombre: { contains: sp.busqueda } },
@@ -58,7 +82,7 @@ export default async function ExplorarPage({
   const [negocios, categorias] = await Promise.all([
     prisma.negocio.findMany({
       where,
-      orderBy: { ratingPromedio: "desc" },
+      orderBy: [{ verificado: "desc" }, { ratingPromedio: "desc" }],
       include: {
         categoria: { select: { nombreEs: true, nombreEn: true, icono: true, slug: true } },
         fotos: { select: { url: true, esPortada: true }, orderBy: { orden: "asc" } },

@@ -6,7 +6,8 @@
     "ingresar": "Ingresar",
     "miPanel": "Mi panel",
     "cerrarSesion": "Cerrar sesión",
-    "menu": "Menú"
+    "menu": "Menú",
+    "planificar": "Planifica tu ruta"
   },
   "home": {
     "heroTitle": "Descubre Arequipa como nunca antes.",
@@ -75,7 +76,9 @@
     "servicios": "Servicios",
     "horario": "Horario",
     "ubicacion": "Ubicación",
-    "resenas": "Reseñas"
+    "resenas": "Reseñas",
+    "verificado": "Verificado",
+    "aceptaYape": "Acepta Yape"
   },
   "reserva": {
     "titulo": "Hacer una reserva",
@@ -92,7 +95,8 @@
     "enviar": "Confirmar reserva",
     "exitoTitulo": "¡Reserva recibida!",
     "exitoDesc": "Tu código de reserva es",
-    "exitoWhatsapp": "Avisar al negocio por WhatsApp"
+    "exitoWhatsapp": "Avisar al negocio por WhatsApp",
+    "ninguno": "— Ninguno —"
   },
   "auth": {
     "ingresar": "Ingresar",
@@ -152,7 +156,21 @@
     "yape": "Yape",
     "categoria": "Categoría",
     "distrito": "Distrito",
-    "precio": "Precio"
+    "precio": "Precio",
+    "filtroCategoria": "Categoría",
+    "filtroPresupuesto": "Presupuesto por persona",
+    "filtroDuracion": "Duración",
+    "filtroDistrito": "Distrito",
+    "presupuesto": {
+      "bajo": "Hasta S/ 30",
+      "medio": "S/ 30 – 80",
+      "alto": "Más de S/ 80"
+    },
+    "duracion": {
+      "corta": "Hasta 1 hora",
+      "media": "1 a 2 horas",
+      "larga": "Medio día"
+    }
   },
   "common": {
     "cargando": "Cargando...",
@@ -196,5 +214,76 @@
     "paso2": "Completa los datos de tu negocio: fotos, horario, precios y ubicación.",
     "paso3": "El equipo de RutaMisti revisa tu negocio y lo publica.",
     "cta": "Crear mi cuenta"
+  },
+  "planificar": {
+    "titulo": "Crea tu ruta por Arequipa",
+    "subtitulo": "Responde 3 preguntas y te armamos un plan con experiencias locales.",
+    "paso": "Paso {n} de {total}",
+    "atras": "Atrás",
+    "puedesVarias": "Puedes escoger varias.",
+    "pregDuracion": "¿Cuánto tiempo estarás en Arequipa?",
+    "pregPresupuesto": "¿Cuál es tu presupuesto por persona?",
+    "pregIntereses": "¿Qué te gustaría conocer?",
+    "duracion": {
+      "medio": "Medio día",
+      "1": "1 día",
+      "2": "2 días",
+      "3": "3 días o más"
+    },
+    "duracionDesc": {
+      "medio": "Una experiencia y almuerzo",
+      "1": "Mañana, almuerzo, tarde y cena",
+      "2": "Dos días completos",
+      "3": "Tres días para verlo todo"
+    },
+    "presupuesto": {
+      "100": "Menos de S/ 100",
+      "200": "S/ 100 – 200",
+      "400": "S/ 200 – 400",
+      "mas": "Más de S/ 400"
+    },
+    "presupuestoDesc": {
+      "100": "Plan económico",
+      "200": "Lo más común",
+      "400": "Con talleres y tours",
+      "mas": "Sin límite"
+    },
+    "interes": {
+      "gastronomia": "Gastronomía",
+      "cultura": "Cultura y artesanía",
+      "naturaleza": "Naturaleza y aventura",
+      "todo": "Un poco de todo"
+    },
+    "interesDesc": {
+      "gastronomia": "Picanterías, cafés y clases de cocina",
+      "cultura": "Sillar, tejidos y talleres",
+      "naturaleza": "Tours y paisajes",
+      "todo": "Te armamos una mezcla"
+    },
+    "verRuta": "Ver mi ruta",
+    "resultadoMeta": "Tu ruta en Arequipa",
+    "tuRuta": "Tu ruta personalizada",
+    "tituloMedio": "Tu medio día en Arequipa",
+    "tituloDias": "{n, plural, one {Tu día en Arequipa} other {Tus # días en Arequipa}}",
+    "totalEstimado": "Total estimado por persona",
+    "dentroPresupuesto": "Dentro de tu presupuesto de S/ {tope}",
+    "sinTope": "Sin límite de presupuesto",
+    "paradas": "{n, plural, one {# parada} other {# paradas}}",
+    "dia": "Día {n}",
+    "bloque": {
+      "manana": "Mañana",
+      "mediodia": "Almuerzo",
+      "tarde": "Tarde",
+      "noche": "Cena"
+    },
+    "verificado": "Negocio verificado",
+    "reservar": "Reservar",
+    "verNegocio": "Ver negocio",
+    "enElMapa": "Tu ruta en el mapa",
+    "compartir": "Compartir por WhatsApp",
+    "compartirTexto": "Mira mi ruta por Arequipa en RutaMisti:",
+    "cambiarRespuestas": "Cambiar respuestas",
+    "sinResultados": "No encontramos experiencias con esas opciones",
+    "sinResultadosDesc": "Prueba con otro presupuesto o con más intereses."
   }
 }

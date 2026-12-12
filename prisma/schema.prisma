@@ -96,6 +96,7 @@ model Negocio {
   aceptaReservas  Boolean @default(true)
   capacidadMax    Int?
   estado          String  @default("pendiente") // pendiente | aprobado | rechazado | suspendido
+  verificado      Boolean @default(false) // insignia ✓: el equipo visitó y validó el negocio
   ruc             String?
   ratingPromedio  Float   @default(0)
   totalResenas    Int     @default(0)

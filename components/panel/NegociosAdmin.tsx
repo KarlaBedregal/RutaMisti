@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { aprobarNegocio } from "@/actions/admin/aprobar-negocio";
+import { aprobarNegocio, marcarVerificado } from "@/actions/admin/aprobar-negocio";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -11,6 +11,7 @@ type Negocio = {
   slug: string;
   distrito: string | null;
   estado: string;
+  verificado: boolean;
   createdAt: Date;
   descripcionEs: string | null;
   ruc: string | null;
@@ -40,6 +41,13 @@ export default function NegociosAdmin({
   function cambiarEstado(negocioId: string, estado: string) {
     startTransition(async () => {
       await aprobarNegocio({ negocioId, estado });
+      router.refresh();
+    });
+  }
+
+  function toggleVerificado(negocioId: string, verificado: boolean) {
+    startTransition(async () => {
+      await marcarVerificado({ negocioId, verificado });
       router.refresh();
     });
   }
@@ -130,6 +138,20 @@ export default function NegociosAdmin({
                     className="text-xs px-3 py-1.5 rounded-lg font-medium text-white bg-orange-500 hover:bg-orange-600 transition-colors"
                   >
                     ⏸ Suspender
+                  </button>
+                )}
+                {n.estado === "aprobado" && (
+                  <button
+                    onClick={() => toggleVerificado(n.id, !n.verificado)}
+                    disabled={isPending}
+                    className="text-xs px-3 py-1.5 rounded-lg font-medium border-2 transition-colors"
+                    style={
+                      n.verificado
+                        ? { backgroundColor: "var(--primary)", borderColor: "var(--primary)", color: "white" }
+                        : { borderColor: "var(--primary)", color: "var(--primary)" }
+                    }
+                  >
+                    {n.verificado ? "✓ Verificado (quitar)" : "Marcar como verificado"}
                   </button>
                 )}
               </div>

@@ -6,7 +6,8 @@
     "ingresar": "Sign in",
     "miPanel": "My dashboard",
     "cerrarSesion": "Sign out",
-    "menu": "Menu"
+    "menu": "Menu",
+    "planificar": "Plan your route"
   },
   "home": {
     "heroTitle": "Discover Arequipa like never before.",
@@ -75,7 +76,9 @@
     "servicios": "Services",
     "horario": "Hours",
     "ubicacion": "Location",
-    "resenas": "Reviews"
+    "resenas": "Reviews",
+    "verificado": "Verified",
+    "aceptaYape": "Accepts Yape"
   },
   "reserva": {
     "titulo": "Make a reservation",
@@ -92,7 +95,8 @@
     "enviar": "Confirm reservation",
     "exitoTitulo": "Reservation received!",
     "exitoDesc": "Your booking code is",
-    "exitoWhatsapp": "Notify the business via WhatsApp"
+    "exitoWhatsapp": "Notify the business via WhatsApp",
+    "ninguno": "— None —"
   },
   "auth": {
     "ingresar": "Sign in",
@@ -152,7 +156,21 @@
     "yape": "Yape",
     "categoria": "Category",
     "distrito": "District",
-    "precio": "Price"
+    "precio": "Price",
+    "filtroCategoria": "Category",
+    "filtroPresupuesto": "Budget per person",
+    "filtroDuracion": "Duration",
+    "filtroDistrito": "District",
+    "presupuesto": {
+      "bajo": "Up to S/ 30",
+      "medio": "S/ 30 – 80",
+      "alto": "Over S/ 80"
+    },
+    "duracion": {
+      "corta": "Up to 1 hour",
+      "media": "1 to 2 hours",
+      "larga": "Half day"
+    }
   },
   "common": {
     "cargando": "Loading...",
@@ -196,5 +214,76 @@
     "paso2": "Fill in your business details: photos, hours, prices and location.",
     "paso3": "The RutaMisti team reviews your business and publishes it.",
     "cta": "Create my account"
+  },
+  "planificar": {
+    "titulo": "Plan your route in Arequipa",
+    "subtitulo": "Answer 3 questions and we will build a plan with local experiences.",
+    "paso": "Step {n} of {total}",
+    "atras": "Back",
+    "puedesVarias": "You can pick more than one.",
+    "pregDuracion": "How long will you stay in Arequipa?",
+    "pregPresupuesto": "What is your budget per person?",
+    "pregIntereses": "What would you like to see?",
+    "duracion": {
+      "medio": "Half day",
+      "1": "1 day",
+      "2": "2 days",
+      "3": "3 days or more"
+    },
+    "duracionDesc": {
+      "medio": "One experience and lunch",
+      "1": "Morning, lunch, afternoon and dinner",
+      "2": "Two full days",
+      "3": "Three days to see it all"
+    },
+    "presupuesto": {
+      "100": "Under S/ 100",
+      "200": "S/ 100 – 200",
+      "400": "S/ 200 – 400",
+      "mas": "Over S/ 400"
+    },
+    "presupuestoDesc": {
+      "100": "Budget plan",
+      "200": "Most popular",
+      "400": "With workshops and tours",
+      "mas": "No limit"
+    },
+    "interes": {
+      "gastronomia": "Food",
+      "cultura": "Culture and crafts",
+      "naturaleza": "Nature and adventure",
+      "todo": "A bit of everything"
+    },
+    "interesDesc": {
+      "gastronomia": "Picanterías, cafés and cooking classes",
+      "cultura": "Sillar, weaving and workshops",
+      "naturaleza": "Tours and landscapes",
+      "todo": "We will mix it up"
+    },
+    "verRuta": "See my route",
+    "resultadoMeta": "Your route in Arequipa",
+    "tuRuta": "Your personalized route",
+    "tituloMedio": "Your half day in Arequipa",
+    "tituloDias": "{n, plural, one {Your day in Arequipa} other {Your # days in Arequipa}}",
+    "totalEstimado": "Estimated total per person",
+    "dentroPresupuesto": "Within your S/ {tope} budget",
+    "sinTope": "No budget limit",
+    "paradas": "{n, plural, one {# stop} other {# stops}}",
+    "dia": "Day {n}",
+    "bloque": {
+      "manana": "Morning",
+      "mediodia": "Lunch",
+      "tarde": "Afternoon",
+      "noche": "Dinner"
+    },
+    "verificado": "Verified business",
+    "reservar": "Book",
+    "verNegocio": "View business",
+    "enElMapa": "Your route on the map",
+    "compartir": "Share on WhatsApp",
+    "compartirTexto": "Check out my Arequipa route on RutaMisti:",
+    "cambiarRespuestas": "Change answers",
+    "sinResultados": "We could not find experiences for those options",
+    "sinResultadosDesc": "Try another budget or more interests."
   }
 }
