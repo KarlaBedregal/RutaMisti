@@ -39,7 +39,7 @@ export default async function PanelDashboardPage({
     },
   });
 
-  if (!negocio) redirect(`/${locale}/panel/`);
+  if (!negocio) redirect(`/${locale}/panel/registrar-negocio`);
 
   const [reservasPendientes, reservasHoy] = await Promise.all([
     prisma.reserva.count({
@@ -116,6 +116,17 @@ export default async function PanelDashboardPage({
           )}
         </p>
       </div>
+
+      {negocio.estado === "pendiente" && (
+        <div className="mb-6 rounded-2xl p-5 border-2" style={{ borderColor: "var(--primary)", backgroundColor: "var(--accent-soft)" }}>
+          <p className="font-semibold" style={{ color: "var(--primary-dark)" }}>✅ ¡Tu negocio fue registrado! Ahora está en revisión.</p>
+          <p className="text-sm text-gray-700 mt-1">
+            El equipo de RutaMisti lo revisará y, cuando lo apruebe, aparecerá en Explorar, en el planificador y tendrás tu QR del pasaporte.
+            Mientras tanto puedes completar o corregir tus datos en{" "}
+            <Link href={`/${locale}/panel/negocio/perfil`} className="font-semibold underline" style={{ color: "var(--primary)" }}>Mi perfil</Link>.
+          </p>
+        </div>
+      )}
 
       {/* Métricas */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">

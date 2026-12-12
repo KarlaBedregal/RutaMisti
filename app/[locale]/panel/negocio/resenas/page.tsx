@@ -24,7 +24,7 @@ export default async function ResenasPanelPage({
     where: { ownerId: session.user.id },
     select: { id: true, ratingPromedio: true, totalResenas: true },
   });
-  if (!negocio) redirect(`/${locale}/panel/`);
+  if (!negocio) redirect(`/${locale}/panel/registrar-negocio`);
 
   const resenas = await prisma.resena.findMany({
     where: { negocioId: negocio.id },

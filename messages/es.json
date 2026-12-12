@@ -142,7 +142,8 @@
     "errorPasswordNoCoincide": "Las contraseñas no coinciden",
     "errorPrivacidad": "Debes aceptar la política de privacidad",
     "registrandose": "Creando cuenta...",
-    "ingresando": "Ingresando..."
+    "ingresando": "Ingresando...",
+    "pasoNegocio": "Paso 1 de 2: crea tu cuenta. Después llenas los datos de tu negocio."
   },
   "explorar": {
     "titulo": "Explorar negocios",
@@ -224,9 +225,10 @@
     },
     "pasosTitulo": "¿Cómo empiezo?",
     "paso1": "Crea tu cuenta gratis.",
-    "paso2": "Completa los datos de tu negocio: fotos, horario, precios y ubicación.",
+    "paso2": "Completa los datos de tu negocio: categoría, ubicación, horario y lo que ofreces.",
     "paso3": "El equipo de RutaMisti revisa tu negocio y lo publica.",
-    "cta": "Crear mi cuenta"
+    "cta": "Crear mi cuenta",
+    "yaTengoCuenta": "Ya tengo cuenta"
   },
   "planificar": {
     "titulo": "Crea tu ruta por Arequipa",

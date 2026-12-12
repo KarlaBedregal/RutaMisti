@@ -26,7 +26,7 @@ export default async function PerfilPanelPage({
       categoria: { select: { nombreEs: true } },
     },
   });
-  if (!negocio) redirect(`/${locale}/panel/`);
+  if (!negocio) redirect(`/${locale}/panel/registrar-negocio`);
 
   return (
     <div className="p-6 max-w-2xl mx-auto">

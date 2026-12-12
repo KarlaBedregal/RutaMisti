@@ -23,7 +23,7 @@ export default async function PanelNegocioLayout({
     select: { id: true, nombre: true, estado: true },
   });
 
-  if (!negocio) redirect(`/${locale}`);
+  if (!negocio) redirect(session.user.rol === "admin" ? `/${locale}/admin` : `/${locale}/panel/registrar-negocio`);
 
   const navItems = [
     { href: `/${locale}/panel/negocio`, label: "Dashboard", icon: LayoutDashboard },

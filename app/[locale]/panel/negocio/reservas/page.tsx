@@ -24,7 +24,7 @@ export default async function ReservasPanelPage({
     where: { ownerId: session.user.id },
     select: { id: true, nombre: true },
   });
-  if (!negocio) redirect(`/${locale}/panel/`);
+  if (!negocio) redirect(`/${locale}/panel/registrar-negocio`);
 
   const reservas = await prisma.reserva.findMany({
     where: { negocioId: negocio.id },

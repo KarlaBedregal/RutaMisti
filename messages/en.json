@@ -142,7 +142,8 @@
     "errorPasswordNoCoincide": "Passwords do not match",
     "errorPrivacidad": "You must accept the privacy policy",
     "registrandose": "Creating account...",
-    "ingresando": "Signing in..."
+    "ingresando": "Signing in...",
+    "pasoNegocio": "Step 1 of 2: create your account. Then fill in your business details."
   },
   "explorar": {
     "titulo": "Explore businesses",
@@ -224,9 +225,10 @@
     },
     "pasosTitulo": "How do I start?",
     "paso1": "Create your free account.",
-    "paso2": "Fill in your business details: photos, hours, prices and location.",
+    "paso2": "Fill in your business details: category, location, hours and what you offer.",
     "paso3": "The RutaMisti team reviews your business and publishes it.",
-    "cta": "Create my account"
+    "cta": "Create my account",
+    "yaTengoCuenta": "I already have an account"
   },
   "planificar": {
     "titulo": "Plan your route in Arequipa",

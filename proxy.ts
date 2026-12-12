@@ -25,7 +25,9 @@ export default async function middleware(req: NextRequest) {
       routing.defaultLocale;
 
     if (!session) {
-      return NextResponse.redirect(new URL(`/${locale}/ingresar`, req.url));
+      const login = new URL(`/${locale}/ingresar`, req.url);
+      login.searchParams.set("volver", pathname);
+      return NextResponse.redirect(login);
     }
     if (
       pathnameWithoutLocale.startsWith("/admin") &&

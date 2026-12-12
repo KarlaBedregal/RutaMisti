@@ -74,13 +74,22 @@ export default async function RegistraNegocioPage({
               <li>{t("paso2")}</li>
               <li>{t("paso3")}</li>
             </ol>
-            <Link
-              href={`/${locale}/registro`}
-              className="mt-6 block sm:inline-block text-center px-8 py-3.5 rounded-2xl font-semibold text-white"
-              style={{ backgroundColor: "var(--primary)" }}
-            >
-              {t("cta")}
-            </Link>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3">
+              <Link
+                href={`/${locale}/registro?volver=${encodeURIComponent(`/${locale}/panel/registrar-negocio`)}`}
+                className="text-center px-8 py-3.5 rounded-2xl font-semibold text-white"
+                style={{ backgroundColor: "var(--primary)" }}
+              >
+                {t("cta")}
+              </Link>
+              <Link
+                href={`/${locale}/panel/registrar-negocio`}
+                className="text-center px-8 py-3.5 rounded-2xl font-semibold border-2"
+                style={{ borderColor: "var(--primary)", color: "var(--primary)" }}
+              >
+                {t("yaTengoCuenta")}
+              </Link>
+            </div>
           </div>
         </section>
       </main>

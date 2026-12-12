@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useVolver } from "@/hooks/useVolver";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -45,6 +46,9 @@ export default function RegistroPage() {
   const router = useRouter();
   const [serverError, setServerError] = useState("");
   const [loading, setLoading] = useState(false);
+  // Conserva ?volver= al pasar entre ingresar y registro
+  const volverParam = useVolver();
+  const qsVolver = volverParam ? `?volver=${encodeURIComponent(volverParam)}` : "";
 
   const {
     register,
@@ -77,7 +81,11 @@ export default function RegistroPage() {
         password: data.password,
         redirect: false,
       });
-      router.push(`/${locale}`);
+      // Si venía de "Registra tu negocio" (u otra página interna), vuelve ahí
+      const volver = new URLSearchParams(window.location.search).get("volver");
+      const destino =
+        volver && volver.startsWith(`/${locale}/`) && !volver.startsWith("//") ? volver : `/${locale}`;
+      router.push(destino);
       router.refresh();
     } catch {
       setServerError(t("errorGenerico"));
@@ -91,6 +99,11 @@ export default function RegistroPage() {
       <CardHeader>
         <CardTitle className="text-xl">{t("registroTitle")}</CardTitle>
         <CardDescription>{t("registroDesc")}</CardDescription>
+        {volverParam?.includes("registrar-negocio") && (
+          <p className="mt-2 rounded-xl px-3 py-2 text-sm font-semibold" style={{ backgroundColor: "var(--accent-soft)", color: "var(--primary-dark)" }}>
+            {t("pasoNegocio")}
+          </p>
+        )}
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
@@ -187,7 +200,7 @@ export default function RegistroPage() {
         <p className="mt-4 text-center text-sm text-muted-foreground">
           {t("yaTienes")}{" "}
           <Link
-            href={`/${locale}/ingresar`}
+            href={`/${locale}/ingresar${qsVolver}`}
             className="font-medium hover:underline"
             style={{ color: "var(--primary)" }}
           >

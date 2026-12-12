@@ -18,10 +18,19 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     error: "/ingresar",
   },
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger }) {
       if (user) {
         token.rol = (user as { rol?: string }).rol ?? "turista";
         token.id = user.id;
+      }
+      // Al llamar update() desde el cliente (p. ej. tras registrar un negocio),
+      // se vuelve a leer el rol desde la base de datos.
+      if (trigger === "update" && token.id) {
+        const fresco = await prisma.user.findUnique({
+          where: { id: token.id as string },
+          select: { rol: true },
+        });
+        if (fresco) token.rol = fresco.rol;
       }
       return token;
     },

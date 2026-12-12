@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useVolver } from "@/hooks/useVolver";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -32,6 +33,9 @@ export default function IngresarPage() {
   const router = useRouter();
   const [serverError, setServerError] = useState("");
   const [loading, setLoading] = useState(false);
+  // Conserva ?volver= al pasar entre ingresar y registro
+  const volverParam = useVolver();
+  const qsVolver = volverParam ? `?volver=${encodeURIComponent(volverParam)}` : "";
 
   const {
     register,
@@ -121,7 +125,7 @@ export default function IngresarPage() {
         <p className="mt-4 text-center text-sm text-muted-foreground">
           {t("sinCuenta")}{" "}
           <Link
-            href={`/${locale}/registro`}
+            href={`/${locale}/registro${qsVolver}`}
             className="font-medium hover:text-primary transition-colors"
             style={{ color: "var(--primary)" }}
           >
