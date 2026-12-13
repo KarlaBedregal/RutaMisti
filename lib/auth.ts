@@ -1,6 +1,7 @@
 import NextAuth from "next-auth";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import Credentials from "next-auth/providers/credentials";
+import Google from "next-auth/providers/google";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
@@ -9,6 +10,10 @@ const loginSchema = z.object({
   email: z.string().email(),
   password: z.string().min(6),
 });
+
+// Login con Google: solo se activa si están las variables AUTH_GOOGLE_ID y AUTH_GOOGLE_SECRET.
+// Sin ellas la app funciona igual que antes (solo correo y contraseña).
+const googleActivo = Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET);
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
@@ -43,6 +48,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
   providers: [
+    // Google verifica el correo, así que si alguien ya tenía cuenta con ese correo
+    // se vincula a la misma cuenta en lugar de dar error.
+    ...(googleActivo ? [Google({ allowDangerousEmailAccountLinking: true })] : []),
     Credentials({
       async authorize(credentials) {
         const parsed = loginSchema.safeParse(credentials);

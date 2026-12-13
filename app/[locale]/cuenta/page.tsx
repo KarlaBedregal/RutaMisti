@@ -29,7 +29,8 @@ export default async function CuentaPage({ params }: { params: Promise<{ locale:
   if (!session?.user?.id) redirect(`/${locale}/ingresar?volver=${encodeURIComponent(`/${locale}/cuenta`)}`);
   const { id, rol } = session.user;
 
-  const user = await prisma.user.findUnique({ where: { id }, select: { name: true, email: true } });
+  const user = await prisma.user.findUnique({ where: { id }, select: { name: true, email: true, password: true } });
+  const tienePassword = Boolean(user?.password);
   const reservas =
     rol === "turista"
       ? await prisma.reserva.findMany({
@@ -104,10 +105,13 @@ export default async function CuentaPage({ params }: { params: Promise<{ locale:
             </section>
           )}
 
-          <section className="bg-white rounded-2xl p-5 shadow-sm">
-            <h2 className="font-semibold mb-3" style={{ color: "var(--primary-dark)" }}>Cambiar contraseña</h2>
-            <CambiarPasswordForm />
-          </section>
+          {/* Las cuentas creadas con Google no tienen contraseña propia */}
+          {tienePassword && (
+            <section className="bg-white rounded-2xl p-5 shadow-sm">
+              <h2 className="font-semibold mb-3" style={{ color: "var(--primary-dark)" }}>Cambiar contraseña</h2>
+              <CambiarPasswordForm />
+            </section>
+          )}
 
           <form
             action={async () => {

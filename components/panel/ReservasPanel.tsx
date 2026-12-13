@@ -129,7 +129,7 @@ export default function ReservasPanel({
                   <p className="text-xs text-gray-400">Detalles</p>
                   <p>{r.personas} persona{r.personas !== 1 ? "s" : ""}</p>
                   {r.servicio && <p className="text-xs text-gray-500">{r.servicio.nombreEs}</p>}
-                  {r.comentario && <p className="text-xs text-gray-400 mt-1 italic">"{r.comentario}"</p>}
+                  {r.comentario && <p className="text-xs text-gray-400 mt-1 italic">&ldquo;{r.comentario}&rdquo;</p>}
                 </div>
                 <div>
                   <p className="text-xs text-gray-400 mb-1">Cambiar estado</p>

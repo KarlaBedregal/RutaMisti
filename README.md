@@ -11,14 +11,13 @@ Plataforma web para descubrir y reservar en negocios turísticos locales de Areq
 | Framework | Next.js (App Router) | 16.4.6 |
 | Lenguaje | TypeScript | 5.9 |
 | Estilos | Tailwind CSS v4 + shadcn/ui | 4.3.3 |
-| Base de datos (dev) | SQLite vía Prisma | — |
-| Base de datos (prod) | PostgreSQL / Supabase | — |
+| Base de datos | PostgreSQL vía Prisma | — |
 | ORM | Prisma | 5.22.0 |
 | Autenticación | Auth.js v5 (next-auth beta) | 5.0.0-beta.32 |
 | i18n | next-intl | 4.15.1 |
 | Validación | Zod | 4.x |
 | Formularios | React Hook Form + Zod resolver | 7.x |
-| Mapas | Leaflet + react-leaflet | — (fase 4) |
+| Mapas | Leaflet + react-leaflet | — |
 | QR | qrcode | 1.5.4 |
 | Gestor de paquetes | pnpm | 12.18.0 |
 | Deploy | Vercel + Supabase | — |
@@ -46,8 +45,8 @@ pnpm install
 cp .env.example .env.local
 # Editar .env.local con tus valores
 
-# 4. Aplicar migraciones y crear la base de datos
-DATABASE_URL="file:./prisma/dev.db" pnpm prisma migrate dev
+# 4. Crear las tablas en tu base PostgreSQL (usa el DATABASE_URL de .env.local)
+pnpm prisma db push
 
 # 5. Cargar datos de prueba
 pnpm db:seed
@@ -64,26 +63,30 @@ La app estará en `http://localhost:3000`. Redirige automáticamente a `/es`.
 
 Archivo: `.env.local` (no commitear — está en `.gitignore`)
 
+Todas las variables están explicadas en `.env.example`. Las mínimas para que funcione:
+
 ```env
-# Base de datos SQLite (desarrollo)
-DATABASE_URL="file:./prisma/dev.db"
-
-# Secreto para Auth.js — generar con: openssl rand -base64 32
-AUTH_SECRET="tu-secreto-aqui"
-
-# URL base
+DATABASE_URL="postgresql://postgres:[password]@[host]:5432/postgres"
+AUTH_SECRET="..."            # openssl rand -base64 32
 NEXTAUTH_URL="http://localhost:3000"
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 ```
 
-Para producción con Supabase:
+Opcionales (si faltan, la app funciona igual pero sin esa función):
 
-```env
-DATABASE_URL="postgresql://postgres:[password]@[host]:5432/postgres"
-NEXT_PUBLIC_SUPABASE_URL="https://[project].supabase.co"
-NEXT_PUBLIC_SUPABASE_ANON_KEY="..."
-SUPABASE_SERVICE_ROLE_KEY="..."   # solo servidor, nunca exponer al cliente
-```
+| Variable | Para qué |
+|---|---|
+| `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | Botón "Continuar con Google" en /ingresar |
+| `BLOB_READ_WRITE_TOKEN` | Que los negocios suban fotos (Vercel Blob) |
+
+### Activar el login con Google
+
+1. Entra a Google Cloud Console → APIs y servicios → Pantalla de consentimiento de OAuth (tipo "Externo") y complétala.
+2. En Credenciales → Crear credenciales → ID de cliente de OAuth → "Aplicación web".
+3. En "URI de redireccionamiento autorizados" agrega `http://localhost:3000/api/auth/callback/google` y `https://TU-DOMINIO/api/auth/callback/google`.
+4. Copia el ID y el secreto en `AUTH_GOOGLE_ID` y `AUTH_GOOGLE_SECRET` (en `.env.local` y en las variables de entorno de Vercel) y vuelve a desplegar.
+
+Las cuentas nuevas con Google entran como turistas. Si el correo ya tenía cuenta, se vincula a esa misma cuenta.
 
 ---
 
@@ -122,10 +125,8 @@ SUPABASE_SERVICE_ROLE_KEY="..."   # solo servidor, nunca exponer al cliente
 │   └── en.json                 # Textos en inglés
 ├── prisma/
 │   ├── schema.prisma           # Modelo de datos completo
-│   ├── migrations/             # Migraciones SQL generadas por Prisma
 │   ├── seed.ts                 # Datos de prueba (fase 2)
-│   └── dev.db                  # Base de datos SQLite (ignorada en git)
-├── middleware.ts                # i18n routing + protección /panel y /admin
+├── proxy.ts                    # i18n routing + protección /panel y /admin
 ├── next.config.ts              # withNextIntl, turbopack, remotePatterns
 ├── .env.example                # Template de variables de entorno
 ├── DECISIONES.md               # Registro de decisiones técnicas
@@ -302,26 +303,37 @@ Agregar más con: `pnpm dlx shadcn@latest add <nombre>`
 | Fase | Descripción | Estado |
 |------|-------------|--------|
 | 1 | Setup: Next.js, Tailwind, Prisma, Auth.js, next-intl, layout base | ✅ Completa |
-| 2 | shadcn/ui + seed de datos de prueba | 🔄 En progreso |
-| 3 | Auth: páginas login, registro, recuperación | ⏳ Pendiente |
-| 4 | Vistas públicas: Home completo, Explorar, Perfil, Rutas | ⏳ Pendiente |
-| 5 | Reservas: formulario, código, estado, WhatsApp | ⏳ Pendiente |
-| 6 | Panel del negocio: wizard, dashboard, reservas, fotos, QR | ⏳ Pendiente |
-| 7 | Reseñas verificadas + respuestas del negocio | ⏳ Pendiente |
-| 8 | Panel admin: aprobación, rutas, moderación, reclamaciones | ⏳ Pendiente |
-| 9 | SEO, JSON-LD, sitemap, legales, analítica | ⏳ Pendiente |
-| 10 | Tests (Vitest + Playwright) + deploy Vercel | ⏳ Pendiente |
+| 2 | shadcn/ui + seed de datos de prueba | ✅ Completa |
+| 3 | Auth: login, registro, recuperación, login con Google (opcional) | ✅ Completa |
+| 4 | Vistas públicas: Home, Explorar, Perfil, Rutas, Planificador, Asistente | ✅ Completa |
+| 5 | Reservas: formulario, código, estado, WhatsApp | ✅ Completa |
+| 6 | Panel del negocio: wizard, dashboard, reservas, fotos, QR | ✅ Completa |
+| 7 | Reseñas verificadas + respuestas del negocio | ✅ Completa |
+| 8 | Panel admin: aprobación, moderación, reclamaciones | ✅ Completa |
+| 9 | SEO, sitemap, legales | ✅ Completa |
+| 10 | Tests (Vitest + Playwright) + deploy Vercel | ✅ Completa |
 
+**Pendiente:** envío real de correos para recuperar contraseña (Resend), rate limiting y honeypot en formularios públicos, RLS en Supabase, pagos (Culqi/Izipay) y WhatsApp Business.
+
+### Cuentas de prueba (creadas por el seed)
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Admin | admin@rutamisti.com | Admin123! |
+| Negocio | negocio1@test.com (también 2 y 3) | Negocio123! |
+| Turista | turista1@test.com (también 2) | Turista123! |
+
+> Son solo para pruebas. Cámbialas antes de usar la app con datos reales.
 ---
 
 ## Paleta de colores
 
 | Variable CSS | Hex | Uso |
 |---|---|---|
-| `--primary` | `#16708e` | Color principal, links, botones |
-| `--primary-dark` | `#0f5670` | Header, footer, hover |
-| `--accent` | `#3db5d0` | Acentos, íconos activos |
-| `--yellow` | `#f8c81c` | CTAs secundarios, estrellas |
-| `--bg-light` | `#e1f2f7` | Fondos de secciones |
-| `--text` | `#1d2b36` | Texto principal |
+| `--primary` | `#8f1030` | Guinda principal (logo), links, botones |
+| `--primary-dark` | `#5e0a20` | Footer, títulos, hover |
+| `--accent` | `#c2456a` | Badges, degradados |
+| `--yellow` | `#f4b400` | Estrellas de calificación |
+| `--bg-light` | `#fbf4ef` | Fondos de secciones (crema) |
+| `--text` | `#1e1a22` | Texto principal |
 | `--whatsapp` | `#25d366` | Botón WhatsApp |

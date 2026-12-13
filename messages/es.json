@@ -144,7 +144,10 @@
     "errorPrivacidad": "Debes aceptar la política de privacidad",
     "registrandose": "Creando cuenta...",
     "ingresando": "Ingresando...",
-    "pasoNegocio": "Paso 1 de 2: crea tu cuenta. Después llenas los datos de tu negocio."
+    "pasoNegocio": "Paso 1 de 2: crea tu cuenta. Después llenas los datos de tu negocio.",
+    "continuarGoogle": "Continuar con Google",
+    "o": "o",
+    "googleAviso": "Al continuar con Google aceptas la política de privacidad."
   },
   "explorar": {
     "titulo": "Explorar negocios",

@@ -52,9 +52,14 @@ export default function IndicadorAbierto({ horario, textoAbierto, textoCerrado }
   const [abierto, setAbierto] = useState<boolean | null>(null);
 
   useEffect(() => {
-    setAbierto(estaAbierto(horario));
-    const id = setInterval(() => setAbierto(estaAbierto(horario)), 60_000);
-    return () => clearInterval(id);
+    // Se calcula solo en el navegador (la hora del servidor puede ser otra) y se refresca cada minuto
+    const actualizar = () => setAbierto(estaAbierto(horario));
+    const inicial = setTimeout(actualizar, 0);
+    const id = setInterval(actualizar, 60_000);
+    return () => {
+      clearTimeout(inicial);
+      clearInterval(id);
+    };
   }, [horario]);
 
   if (abierto === null) return null;
