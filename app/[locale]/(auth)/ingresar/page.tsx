@@ -19,6 +19,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import BotonGoogle from "@/components/auth/BotonGoogle";
 
 const schema = z.object({
   email: z.string().email(),
@@ -76,6 +77,15 @@ export default function IngresarPage() {
         <CardDescription>{t("ingresarDesc")}</CardDescription>
       </CardHeader>
       <CardContent>
+        <div className="mb-4">
+          <BotonGoogle
+            destino={
+              volverParam && volverParam.startsWith(`/${locale}/`) && !volverParam.startsWith("//")
+                ? volverParam
+                : `/${locale}`
+            }
+          />
+        </div>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="email">{t("email")}</Label>

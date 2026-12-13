@@ -144,7 +144,10 @@
     "errorPrivacidad": "You must accept the privacy policy",
     "registrandose": "Creating account...",
     "ingresando": "Signing in...",
-    "pasoNegocio": "Step 1 of 2: create your account. Then fill in your business details."
+    "pasoNegocio": "Step 1 of 2: create your account. Then fill in your business details.",
+    "continuarGoogle": "Continue with Google",
+    "o": "or",
+    "googleAviso": "By continuing with Google you accept the privacy policy."
   },
   "explorar": {
     "titulo": "Explore businesses",

@@ -16,6 +16,7 @@ import HorarioTabla from "@/components/negocio/HorarioTabla";
 import IndicadorAbierto from "@/components/negocio/IndicadorAbierto";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { numeroWhatsApp } from "@/lib/utils";
 
 
 export async function generateMetadata({
@@ -169,7 +170,7 @@ export default async function PerfilNegocioPage({
           )}
           {negocio.whatsapp && (
             <a
-              href={`https://wa.me/${negocio.whatsapp.replace(/\D/g, "")}?text=${whatsappMsg}`}
+              href={`https://wa.me/${numeroWhatsApp(negocio.whatsapp)}?text=${whatsappMsg}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl text-white font-semibold text-sm min-h-[48px]"
