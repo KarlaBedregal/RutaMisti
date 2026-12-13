@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useRouter } from "next/navigation";
+import { numeroWhatsApp } from "@/lib/utils";
 
 type Reserva = {
   id: string;
@@ -115,7 +116,7 @@ export default function ReservasPanel({
                   <p className="text-xs text-gray-500">{r.emailContacto}</p>
                   {r.whatsappContacto && (
                     <a
-                      href={`https://wa.me/${r.whatsappContacto.replace(/\D/g, "")}`}
+                      href={`https://wa.me/${numeroWhatsApp(r.whatsappContacto)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-xs"

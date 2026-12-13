@@ -10,6 +10,7 @@ import Footer from "@/components/layout/Footer";
 import FormularioResena from "@/components/reserva/FormularioResena";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { numeroWhatsApp } from "@/lib/utils";
 
 export async function generateMetadata({
   params,
@@ -81,7 +82,7 @@ export default async function EstadoReservaPage({
     `Hola, consulto por mi reserva con código *${codigo}* en "${reserva.negocio.nombre}".`
   );
   const waLink = reserva.negocio.whatsapp
-    ? `https://wa.me/${reserva.negocio.whatsapp.replace(/\D/g, "")}?text=${whatsappMsg}`
+    ? `https://wa.me/${numeroWhatsApp(reserva.negocio.whatsapp)}?text=${whatsappMsg}`
     : null;
 
   const fechaFormateada = new Date(reserva.fecha + "T" + reserva.hora).toLocaleDateString(

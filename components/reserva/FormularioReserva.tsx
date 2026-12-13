@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/select";
 import { CheckCircle } from "lucide-react";
 import Link from "next/link";
+import { numeroWhatsApp } from "@/lib/utils";
 
 type Servicio = { id: string; nombreEs: string; nombreEn: string | null; precio: number };
 
@@ -76,7 +77,7 @@ export default function FormularioReserva({
       `Hola, hice una reserva en "${negocioNombre}" con el código ${codigoExito}. ¿Me pueden confirmar?`
     );
     const waLink = whatsapp
-      ? `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${whatsappMsg}`
+      ? `https://wa.me/${numeroWhatsApp(whatsapp)}?text=${whatsappMsg}`
       : null;
 
     return (
